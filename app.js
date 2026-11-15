@@ -10,6 +10,24 @@ const LEGACY_STORAGE_KEY = "hsg_24hanoi_student_state_v1";
 
 const TESTS_MANIFEST_DEFAULT = [
   {
+    id: "b2-placement",
+    code: "b2placement",
+    title: "Kỳ thi Lọc Đầu vào Trình độ B2 Chương trình Destination B2 Đề thi Chính thức — Mã đề 201",
+    short_title: "Lọc B2 Đề 01",
+    badge: "Mới nhất",
+    date: "2025 - 2026",
+    dataFile: "data/b2placement.json",
+    pdfPath: "pdf/b2-loc-dau-vao-01.pdf",
+    poster: "poster.png",
+    total_questions: 80,
+    time_minutes: 90,
+    has_audio: true,
+    audio_part1: "audio/b2_part1.mp3",
+    audio_part2: "audio/b2_part2.mp3",
+    storageKey: "hsg_b2placement_student_state_v1",
+    description: "Đề thi lọc đầu vào chuyên sâu B2 chuẩn cấu trúc Destination B2 (80 câu - 90 phút) kèm Audio Listening Part 1 & 2, hướng dẫn giải thích 4 tầng Socratic chuẩn 0-leak và Mermaid Mindmap."
+  },
+  {
     id: "24-hanoi",
     code: "24hanoi",
     title: "Kỳ thi Chọn Học sinh Giỏi Lớp 9 TP. Hà Nội (Năm học 2023 - 2024)",
@@ -55,18 +73,20 @@ function detectInitialTestId() {
     const paramTest = urlParams.get("test");
     if (paramTest) {
       const clean = paramTest.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (clean.includes("b2") || clean.includes("placement") || clean.includes("loc")) return "b2-placement";
       if (clean.includes("23hcm") || clean.includes("hcm")) return "23-hcm";
       if (clean.includes("24hanoi") || clean.includes("hanoi")) return "24-hanoi";
       return paramTest;
     }
     const hash = window.location.hash || "";
+    if (hash.includes("b2") || hash.includes("placement") || hash.includes("loc")) return "b2-placement";
     if (hash.includes("23hcm") || hash.includes("hcm")) return "23-hcm";
     if (hash.includes("24hanoi") || hash.includes("hanoi")) return "24-hanoi";
 
     const saved = localStorage.getItem("hsg_selected_test_id");
     if (saved) return saved;
   } catch (e) {}
-  return "24-hanoi";
+  return "b2-placement";
 }
 
 // Application State
@@ -121,6 +141,35 @@ const App = {
 function getActiveTestMeta() {
   const match = (App.testsManifest || []).find(t => t.id === App.activeTestId || t.code === App.activeTestId);
   return match || App.testsManifest[0] || TESTS_MANIFEST_DEFAULT[0];
+}
+
+function getInitialTimerForTest(testMeta) {
+  const meta = testMeta || getActiveTestMeta();
+  if (meta && (meta.id === "b2-placement" || meta.code === "b2placement")) {
+    return {
+      "LISTENING_PHONETICS": 15 * 60,
+      "LEXICO_GRAMMAR": 25 * 60,
+      "READING_COMPREHENSION": 25 * 60,
+      "WRITING_TRANSFORMATION": 25 * 60,
+      "ALL": 90 * 60
+    };
+  }
+  if (meta && (meta.id === "23-hcm" || meta.code === "23hcm")) {
+    return {
+      "LISTENING_PHONETICS": 25 * 60,
+      "LEXICO_GRAMMAR": 40 * 60,
+      "READING_COMPREHENSION": 40 * 60,
+      "WRITING_TRANSFORMATION": 15 * 60,
+      "ALL": 120 * 60
+    };
+  }
+  return {
+    "LISTENING_PHONETICS": 30 * 60,
+    "LEXICO_GRAMMAR": 45 * 60,
+    "READING_COMPREHENSION": 45 * 60,
+    "WRITING_TRANSFORMATION": 30 * 60,
+    "ALL": (meta && meta.time_minutes ? meta.time_minutes : 150) * 60
+  };
 }
 
 function getStorageKeyForTest(testId) {
@@ -567,24 +616,12 @@ function loadLocalState() {
       if (parsedTest.timer_seconds) {
         App.studentState.timer_seconds = parsedTest.timer_seconds;
       } else {
-        App.studentState.timer_seconds = {
-          "LISTENING_PHONETICS": 30 * 60,
-          "LEXICO_GRAMMAR": 45 * 60,
-          "READING_COMPREHENSION": 45 * 60,
-          "WRITING_TRANSFORMATION": 30 * 60,
-          "ALL": 150 * 60
-        };
+        App.studentState.timer_seconds = getInitialTimerForTest(App.activeTest);
       }
     } else {
       App.studentState.attempts = {};
       App.studentState.error_logs = [];
-      App.studentState.timer_seconds = {
-        "LISTENING_PHONETICS": 30 * 60,
-        "LEXICO_GRAMMAR": 45 * 60,
-        "READING_COMPREHENSION": 45 * 60,
-        "WRITING_TRANSFORMATION": 30 * 60,
-        "ALL": 150 * 60
-      };
+      App.studentState.timer_seconds = getInitialTimerForTest(App.activeTest);
     }
   } catch (e) {
     console.warn("Could not load from localStorage:", e);
@@ -1374,7 +1411,9 @@ function renderOptions(q, qState, isFinished) {
   const eliminated = qState.eliminated || [];
 
   const defaultKeys = ["A", "B", "C", "D"];
-  const opts = defaultKeys.map(k => ({ key: k, text: `Lựa chọn ${k}` }));
+  const opts = (q.options && q.options.length > 0)
+    ? q.options
+    : defaultKeys.map(k => ({ key: k, text: `Lựa chọn ${k}` }));
 
   opts.forEach(opt => {
     const row = document.createElement("div");
@@ -1398,10 +1437,11 @@ function renderOptions(q, qState, isFinished) {
     }
 
     const isEliminated = eliminated.includes(opt.key);
+    const displayText = (opt.text && opt.text !== `Lựa chọn ${opt.key}`) ? opt.text : `Lựa chọn ${opt.key}`;
     row.innerHTML = `
       <div class="option-header-row">
         <div class="option-bubble">${opt.key}</div>
-        <div class="option-text-wrap font-medium">Lựa chọn ${opt.key}</div>
+        <div class="option-text-wrap font-medium">${escapeHtml(displayText)}</div>
         ${!isFinished ? `<button type="button" class="btn-strike-option ${isEliminated ? 'is-eliminated' : ''}" title="${isEliminated ? 'Khôi phục phương án ' + opt.key : 'Gạch bỏ phương án ' + opt.key + ' (Eliminate)'}">⨉</button>` : ''}
       </div>
     `;

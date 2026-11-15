@@ -4,6 +4,24 @@
  */
 window.TESTS_MANIFEST = [
   {
+    id: "b2-placement",
+    code: "b2placement",
+    title: "Kỳ thi Lọc Đầu vào Trình độ B2 Chương trình Destination B2 Đề thi Chính thức — Mã đề 201",
+    short_title: "Lọc B2 Đề 01",
+    badge: "Mới nhất",
+    date: "2025 - 2026",
+    dataFile: "data/b2placement.json",
+    pdfPath: "pdf/b2-loc-dau-vao-01.pdf",
+    poster: "poster.png",
+    total_questions: 80,
+    time_minutes: 90,
+    has_audio: true,
+    audio_part1: "audio/b2_part1.mp3",
+    audio_part2: "audio/b2_part2.mp3",
+    storageKey: "hsg_b2placement_student_state_v1",
+    description: "Đề thi lọc đầu vào chuyên sâu B2 chuẩn cấu trúc Destination B2 (80 câu - 90 phút) kèm Audio Listening Part 1 & 2, hướng dẫn giải thích 4 tầng Socratic chuẩn 0-leak và Mermaid Mindmap."
+  },
+  {
     id: "24-hanoi",
     code: "24hanoi",
     title: "Kỳ thi Chọn Học sinh Giỏi Lớp 9 TP. Hà Nội (Năm học 2023 - 2024)",
