@@ -10,11 +10,33 @@ const LEGACY_STORAGE_KEY = "hsg_24hanoi_student_state_v1";
 
 const TESTS_MANIFEST_DEFAULT = [
   {
+    id: "26-nghean",
+    code: "26nghean",
+    title: "Kỳ thi Chọn Học sinh Giỏi Tỉnh Lớp 9 Nghệ An (Năm học 2025 - 2026 — Bảng A)",
+    short_title: "Nghệ An 2026 (HSG 9)",
+    badge: "Mới nhất",
+    date: "2025 - 2026",
+    dataFile: "data/26nghean.json",
+    pdfDriveId: "17g8Ot_nUu842UeRpB9rVAKuLQTl1Uf39",
+    pdfPreviewUrl: "https://drive.google.com/file/d/17g8Ot_nUu842UeRpB9rVAKuLQTl1Uf39/preview",
+    pdfViewUrl: "https://drive.google.com/file/d/17g8Ot_nUu842UeRpB9rVAKuLQTl1Uf39/view",
+    pdfPath: "https://drive.google.com/file/d/17g8Ot_nUu842UeRpB9rVAKuLQTl1Uf39/preview",
+    poster: "poster.png",
+    total_questions: 107,
+    time_minutes: 150,
+    has_audio: true,
+    audio_part1: "audio/nghean26_part1.mp3",
+    audio_part2: "audio/nghean26_part2.mp3",
+    audio_part3: "audio/nghean26_part3.mp3",
+    storageKey: "hsg_26nghean_student_state_v1",
+    description: "Đề thi chính thức HSG Tỉnh Lớp 9 Nghệ An năm học 2025 - 2026 (Bảng A, 150 phút) gồm Audio Listening 3 phần & Transcript, Sửa lỗi sai, Đọc hiểu AI/Bán dẫn, Viết thư & Luận kèm gợi ý 4 tầng Socratic 0-leak và Mermaid Mindmap."
+  },
+  {
     id: "b2-placement",
     code: "b2placement",
     title: "Kỳ thi Lọc Đầu vào Trình độ B2 Chương trình Destination B2 Đề thi Chính thức — Mã đề 201",
     short_title: "Lọc B2 Đề 01",
-    badge: "Mới nhất",
+    badge: "Chính thức",
     date: "2025 - 2026",
     dataFile: "data/b2placement.json",
     pdfPath: "pdf/b2-loc-dau-vao-01.pdf",
@@ -73,12 +95,14 @@ function detectInitialTestId() {
     const paramTest = urlParams.get("test");
     if (paramTest) {
       const clean = paramTest.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (clean.includes("26nghean") || clean.includes("nghean")) return "26-nghean";
       if (clean.includes("b2") || clean.includes("placement") || clean.includes("loc")) return "b2-placement";
       if (clean.includes("23hcm") || clean.includes("hcm")) return "23-hcm";
       if (clean.includes("24hanoi") || clean.includes("hanoi")) return "24-hanoi";
       return paramTest;
     }
     const hash = window.location.hash || "";
+    if (hash.includes("26nghean") || hash.includes("nghean")) return "26-nghean";
     if (hash.includes("b2") || hash.includes("placement") || hash.includes("loc")) return "b2-placement";
     if (hash.includes("23hcm") || hash.includes("hcm")) return "23-hcm";
     if (hash.includes("24hanoi") || hash.includes("hanoi")) return "24-hanoi";
@@ -86,7 +110,7 @@ function detectInitialTestId() {
     const saved = localStorage.getItem("hsg_selected_test_id");
     if (saved) return saved;
   } catch (e) {}
-  return "b2-placement";
+  return "26-nghean";
 }
 
 // Application State
@@ -145,6 +169,15 @@ function getActiveTestMeta() {
 
 function getInitialTimerForTest(testMeta) {
   const meta = testMeta || getActiveTestMeta();
+  if (meta && (meta.id === "26-nghean" || meta.code === "26nghean")) {
+    return {
+      "LISTENING_PHONETICS": 35 * 60,
+      "LEXICO_GRAMMAR": 20 * 60,
+      "READING_COMPREHENSION": 55 * 60,
+      "WRITING_TRANSFORMATION": 40 * 60,
+      "ALL": 150 * 60
+    };
+  }
   if (meta && (meta.id === "b2-placement" || meta.code === "b2placement")) {
     return {
       "LISTENING_PHONETICS": 15 * 60,
@@ -194,6 +227,9 @@ const DOM = {
   heroPosterImg: document.getElementById("hero-poster-img"),
   btnHeroDrivePdf: document.getElementById("btn-hero-drive-pdf"),
   examsGrid: document.getElementById("exams-grid"),
+  modulesSectionSubtitle: document.getElementById("modules-section-subtitle"),
+  homeModAudioBadge: document.getElementById("home-mod-audio-badge"),
+  footerSourceLabel: document.getElementById("footer-source-label"),
   practiceTestBadge: document.getElementById("practice-test-badge"),
   pageModM1: document.getElementById("page-mod-m1"),
   pageModM2: document.getElementById("page-mod-m2"),
@@ -293,8 +329,11 @@ const DOM = {
 
   // Response Areas
   mcqResponseArea: document.getElementById("mcq-response-area"),
+  mcqPromptBox: document.getElementById("mcq-prompt-box"),
   optionsContainer: document.getElementById("options-container"),
   gridinResponseArea: document.getElementById("gridin-response-area"),
+  gridinTitle: document.getElementById("gridin-title"),
+  gridinDesc: document.getElementById("gridin-desc"),
   gridinInput: document.getElementById("gridin-input"),
 
   // Attempts & Feedback
@@ -773,7 +812,7 @@ function updateModuleCardStats() {
       const att = App.studentState.attempts[q.id];
       if (att && att.status && att.status !== "unanswered") {
         answeredCount++;
-        if (att.status === "correct") correctCount++;
+        if (att.status === "correct" || att.status.startsWith("mastered")) correctCount++;
       }
     });
 
@@ -968,7 +1007,7 @@ function updateActiveTestUI() {
     }
   }
 
-  // Update Module Page Ranges dynamically from App.db.modules
+  // Update Module Page Ranges & Home Cards dynamically from App.db.modules
   if (App.db && App.db.modules) {
     const mM1 = App.db.modules.find(m => m.code === "LISTENING_PHONETICS");
     const mM2 = App.db.modules.find(m => m.code === "LEXICO_GRAMMAR");
@@ -979,6 +1018,32 @@ function updateActiveTestUI() {
     if (mM2 && DOM.pageModM2) DOM.pageModM2.textContent = `📖 Trang ${mM2.pdf_start_page || 2}`;
     if (mM3 && DOM.pageModM3) DOM.pageModM3.textContent = `📖 Trang ${mM3.pdf_start_page || 3}`;
     if (mM4 && DOM.pageModM4) DOM.pageModM4.textContent = `📖 Trang ${mM4.pdf_start_page || 4}`;
+
+    if (DOM.modulesSectionSubtitle) {
+      const totalQ = App.db.total_questions || (App.db.questions ? App.db.questions.length : 105);
+      const mins = App.db.time_minutes || test.time_minutes || 150;
+      const city = App.db.city || "";
+      DOM.modulesSectionSubtitle.textContent = `Đề thi gồm 4 phần (${totalQ} câu hỏi), tổng thời gian ${mins} phút${city ? ` — ${city}` : ""}.`;
+    }
+
+    if (DOM.homeModAudioBadge) {
+      DOM.homeModAudioBadge.style.display = (test.has_audio === false) ? "none" : "inline-flex";
+    }
+
+    if (DOM.footerSourceLabel) {
+      DOM.footerSourceLabel.textContent = `📚 Nguồn tài liệu: ${test.title}`;
+    }
+
+    App.db.modules.forEach(m => {
+      const card = document.querySelector(`.module-card[data-module="${m.code}"]`);
+      if (!card) return;
+      const timeEl = card.querySelector(".mod-time");
+      const titleEl = card.querySelector("h3");
+      const descEl = card.querySelector("p");
+      if (timeEl && m.time_minutes) timeEl.textContent = `⏱️ ${m.time_minutes} Phút`;
+      if (titleEl && m.title) titleEl.textContent = m.title;
+      if (descEl && m.home_desc) descEl.textContent = m.home_desc;
+    });
 
     // Update Module Selector dropdown options
     if (DOM.selectModule) {
@@ -1112,6 +1177,7 @@ async function switchTest(targetTestId) {
   App.activeTest = getActiveTestMeta();
 
   // Save preference
+  localStorage.setItem("hsg_selected_test_id", targetTestId);
   localStorage.setItem("bluebook_selected_test_id", targetTestId);
 
   // Update browser URL query param without page reload
@@ -1334,12 +1400,28 @@ function renderCurrentQuestion() {
   if (q.is_grid_in) {
     DOM.mcqResponseArea.classList.add("hidden");
     DOM.gridinResponseArea.classList.remove("hidden");
+    if (DOM.gridinTitle) {
+      DOM.gridinTitle.textContent = q.section || "Student-Produced Response (Điền từ / Biến đổi câu)";
+    }
+    if (DOM.gridinDesc) {
+      DOM.gridinDesc.textContent = q.prompt || "Nhập câu trả lời hoặc câu viết lại vào ô bên dưới. Nhấn Check Answer hoặc phím Enter để chấm bài.";
+    }
+    DOM.gridinInput.placeholder = q.input_placeholder || "Nhập câu trả lời của em tại đây...";
     DOM.gridinInput.value = (qState.attempts && qState.attempts.length > 0) ? qState.attempts[qState.attempts.length - 1] : "";
     DOM.gridinInput.disabled = isFinished;
     renderGridInSolution(q, qState, isFinished);
   } else {
     DOM.gridinResponseArea.classList.add("hidden");
     DOM.mcqResponseArea.classList.remove("hidden");
+    if (DOM.mcqPromptBox) {
+      if (q.prompt && q.prompt.trim()) {
+        DOM.mcqPromptBox.textContent = q.prompt;
+        DOM.mcqPromptBox.classList.remove("hidden");
+      } else {
+        DOM.mcqPromptBox.textContent = "";
+        DOM.mcqPromptBox.classList.add("hidden");
+      }
+    }
     renderOptions(q, qState, isFinished);
   }
 
@@ -1403,6 +1485,49 @@ function renderGridInSolution(q, qState, isFinished) {
   `;
 }
 
+function normalizeFreeText(txt) {
+  return (txt || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[.,/#!$%^&*;:{}=\-_`~()?"'’‘“”]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+function isAnswerMatch(q, choice) {
+  if (!q || !choice) return false;
+  if (q.is_grid_in) {
+    if (q.id === "24hanoi_q105" || q.is_essay || (q.correct_answer && q.correct_answer.startsWith("Model Essay"))) {
+      return choice.trim().length >= 10;
+    }
+    const cleanUser = normalizeFreeText(choice);
+    const cleanAns = normalizeFreeText(q.correct_answer);
+    if (cleanUser === cleanAns) return true;
+    if (Array.isArray(q.acceptable_answers) && q.acceptable_answers.some(acc => cleanUser === normalizeFreeText(acc))) {
+      return true;
+    }
+    try {
+      const uVal = evalFraction(choice.replace(/\s+/g, ""));
+      const aVal = evalFraction((q.correct_answer || "").replace(/\s+/g, ""));
+      if (uVal !== null && aVal !== null && Math.abs(uVal - aVal) < 0.0001) return true;
+    } catch (e) {}
+    return false;
+  }
+  const cleanKey = String(choice).trim().toUpperCase();
+  if (q.correct_answer && cleanKey === String(q.correct_answer).trim().toUpperCase()) return true;
+  if (Array.isArray(q.acceptable_answers) && q.acceptable_answers.length > 0) {
+    return q.acceptable_answers.some(acc => cleanKey === String(acc).trim().toUpperCase());
+  }
+  return false;
+}
+
+function getDisplayCorrectAnswer(q) {
+  if (!q) return "";
+  if (!q.is_grid_in && Array.isArray(q.acceptable_answers) && q.acceptable_answers.length > 1) {
+    return q.acceptable_answers.join(" / ");
+  }
+  return q.correct_answer || "";
+}
+
 function renderOptions(q, qState, isFinished) {
   DOM.optionsContainer.innerHTML = "";
   if (isFinished === undefined) {
@@ -1424,7 +1549,7 @@ function renderOptions(q, qState, isFinished) {
       row.classList.add("eliminated");
     }
 
-    const isCorrect = (opt.key === q.correct_answer);
+    const isCorrect = isAnswerMatch(q, opt.key);
 
     if (isFinished) {
       if (isCorrect) {
@@ -1545,7 +1670,7 @@ function renderAttemptSlots(q, qState) {
   } else if (status === "mastered_l3") {
     showAlert(true, "✅ Đúng ở Lần 3 (Hiệu suất 33.3%). Xem lại gợi ý để nắm chắc kiến thức.");
   } else if (status === "missed") {
-    showAlert(false, `❌ Chưa chính xác sau 3 lần. Đáp án đúng là [${q.correct_answer}]. Hãy ghi lại vào Sổ thử sai.`);
+    showAlert(false, `❌ Chưa chính xác sau 3 lần. Đáp án đúng là [${getDisplayCorrectAnswer(q)}]. Hãy ghi lại vào Sổ thử sai.`);
   } else if (status.startsWith("retry")) {
     const left = 3 - attempts.length;
     showAlert(false, `⚠️ Chưa chính xác. Em còn ${left} lần thử. Đã mở gợi ý bên dưới!`);
@@ -1590,7 +1715,7 @@ function renderHints(q, qState) {
   if (attempts.length >= 3 || isFinished) {
     let sol = q.tier3_hint || q.level3_solution || "Chốt phương pháp: So sánh trực tiếp với giả thiết cốt lõi trong đề.";
     if (isFinished) {
-      sol = `<strong>Đáp án đúng: <span class="correct-highlight">[${q.correct_answer}]</span></strong><br>${sol}`;
+      sol = `<strong>Đáp án đúng: <span class="correct-highlight">[${escapeHtml(getDisplayCorrectAnswer(q))}]</span></strong><br>${sol}`;
     }
     DOM.hintText3.innerHTML = sol;
     DOM.hintContent3.classList.remove("collapsed");
@@ -2044,39 +2169,8 @@ function checkAnswer() {
   qState.attempts.push(choice);
   const attemptCount = qState.attempts.length;
 
-  // Evaluation: match string or float for grid-in with smart text normalization
-  let isCorrect = false;
-  if (q.is_grid_in) {
-    const normalizeText = (txt) => (txt || "")
-      .trim()
-      .toLowerCase()
-      .replace(/[.,/#!$%^&*;:{}=\-_`~()?"']/g, "")
-      .replace(/\s+/g, ' ');
-
-    const cleanUser = normalizeText(choice);
-    const cleanAns = normalizeText(q.correct_answer);
-
-    // For essay task, submitting reflection/essay response marks as completed
-    if (q.id === "24hanoi_q105" || (q.correct_answer && q.correct_answer.startsWith("Model Essay"))) {
-      isCorrect = choice.length >= 10;
-    } else {
-      isCorrect = (cleanUser === cleanAns);
-      if (!isCorrect && Array.isArray(q.acceptable_answers)) {
-        isCorrect = q.acceptable_answers.some(acc => cleanUser === normalizeText(acc));
-      }
-      if (!isCorrect) {
-        try {
-          const uVal = evalFraction(choice.replace(/\s+/g, ''));
-          const aVal = evalFraction((q.correct_answer || "").replace(/\s+/g, ''));
-          if (uVal !== null && aVal !== null && Math.abs(uVal - aVal) < 0.0001) {
-            isCorrect = true;
-          }
-        } catch (e) {}
-      }
-    }
-  } else {
-    isCorrect = (choice.toUpperCase() === q.correct_answer.toUpperCase());
-  }
+  // Evaluation via shared answer matcher (supports variants, fractions & multi-key MCQ)
+  const isCorrect = isAnswerMatch(q, choice);
 
   // Scoring & Error Tracking
   if (isCorrect) {
@@ -3031,9 +3125,9 @@ function openMandatoryReflectionModal(q, qState) {
   DOM.reflQLabel.textContent = `Câu ${q.q_label}`;
   DOM.reflQTopic.textContent = q.topic;
   DOM.reflQModule.textContent = q.module_title;
-  DOM.reflCorrectAns.textContent = q.correct_answer;
+  DOM.reflCorrectAns.textContent = getDisplayCorrectAnswer(q);
 
-  const wrongs = (qState.attempts || []).filter(a => a.toUpperCase() !== q.correct_answer.toUpperCase());
+  const wrongs = (qState.attempts || []).filter(a => !isAnswerMatch(q, a));
   DOM.reflWrongPicks.textContent = wrongs.length > 0
     ? wrongs.map((w, idx) => `Lần ${idx + 1}: [${w}]`).join("  •  ")
     : "Có lần thử trước đó chưa chính xác";
@@ -3080,8 +3174,8 @@ function saveMandatoryReflection(advanceToNext = true) {
     module: q.module_title,
     skill: q.topic,
     date: new Date().toLocaleDateString("vi-VN"),
-    wrong_attempts: (qState.attempts || []).filter(a => a.toUpperCase() !== q.correct_answer.toUpperCase()),
-    correct_answer: q.correct_answer,
+    wrong_attempts: (qState.attempts || []).filter(a => !isAnswerMatch(q, a)),
+    correct_answer: getDisplayCorrectAnswer(q),
     root_cause: trap,
     trap_detail: detail,
     student_notes: notes,

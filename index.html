@@ -164,7 +164,7 @@
           <div class="section-header">
             <span class="section-tag">CẤU TRÚC ĐỀ THI CHÍNH THỨC</span>
             <h2>Chọn Phần Thi (Module) Để Luyện Tập</h2>
-            <p>Đề thi gồm 4 phần (105 câu hỏi + 1 bài luận), tổng thời gian 150 phút, thang điểm 20 chuẩn Sở GD&ĐT Hà Nội.</p>
+            <p id="modules-section-subtitle">Đề thi gồm 4 phần (107 câu hỏi), tổng thời gian 150 phút, thang điểm 200 chuẩn Sở GD&amp;ĐT Nghệ An.</p>
           </div>
 
           <div class="modules-grid">
@@ -173,16 +173,16 @@
             <div class="module-card" data-module="LISTENING_PHONETICS">
               <div class="mod-card-header">
                 <span class="mod-pill mod-rw">Listening & Phonetics</span>
-                <span class="mod-time">⏱️ 30 Phút</span>
+                <span class="mod-time">⏱️ 35 Phút</span>
               </div>
-              <h3>Phần 1: Nghe Hiểu & Ngữ Âm</h3>
-              <p>25 câu hỏi gồm Nghe hội thoại Part 1 (MCQ), Nghe bài giảng Part 2 (Điền từ), Phát âm và Trọng âm phân hóa.</p>
+              <h3>Phần 1: Listening Comprehension</h3>
+              <p>30 câu hỏi gồm Nghe điền từ Part 1, Thảo luận &amp; nối Dickens Part 2 và Nghe True/False Part 3 kèm Audio 3 phần.</p>
               <div class="mod-meta">
-                <span id="page-mod-m1">📖 Trang 1 – 3</span>
-                <span class="mod-stat" id="stat-mod-m1">25 Câu</span>
+                <span id="page-mod-m1">📖 Trang 1</span>
+                <span class="mod-stat" id="stat-mod-m1">30 Câu</span>
               </div>
-              <div style="margin: 8px 0 12px 0; font-size: 12px; color: #1d4ed8; background: #eff6ff; padding: 5px 10px; border-radius: 6px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
-                <span>🎧 Tích hợp Audio Listening Part 1 & 2</span>
+              <div id="home-mod-audio-badge" style="margin: 8px 0 12px 0; font-size: 12px; color: #1d4ed8; background: #eff6ff; padding: 5px 10px; border-radius: 6px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                <span>🎧 Tích hợp Audio Listening</span>
               </div>
               <button class="btn-module-jump" data-module="LISTENING_PHONETICS">Vào Thi Phần 1 ➔</button>
             </div>
@@ -333,8 +333,8 @@
       <div class="footer-container">
         <div class="footer-left">
           <span>HSG English Master App • Luyện Thi Học Sinh Giỏi Tiếng Anh</span>
-          <span style="display: block; font-size: 12px; color: #64748b; margin-top: 4px;">
-            📚 Nguồn tài liệu: Đề thi chính thức HSG TP. Hà Nội năm học 2023 - 2024
+          <span id="footer-source-label" style="display: block; font-size: 12px; color: #64748b; margin-top: 4px;">
+            📚 Nguồn tài liệu: Đề thi chính thức HSG Tỉnh Nghệ An 2025 - 2026 &amp; Kho đề chuyên Sở GD&amp;ĐT
           </span>
         </div>
         <div class="footer-right">
@@ -532,20 +532,33 @@
           </button>
         </div>
 
+        <!-- Collapsible Excerpt & Prompt Reference Accordion -->
+        <div class="excerpt-accordion" id="excerpt-accordion" style="margin-bottom: 12px;">
+          <div class="excerpt-header" id="excerpt-header" title="Bấm để mở rộng/thu gọn đề bài & đoạn văn gốc">
+            <span>📄 Xem nội dung đề bài &amp; ngữ cảnh (trích từ đề gốc)</span>
+            <span id="excerpt-toggle-icon">▼</span>
+          </div>
+          <div class="excerpt-body collapsed" id="excerpt-body">
+            <div class="excerpt-passage" id="excerpt-passage"></div>
+            <div class="excerpt-prompt" id="excerpt-prompt"></div>
+          </div>
+        </div>
+
+        <!-- Trigger Mermaid Mindmap Pop-up (Visible when question finished & has Mermaid) -->
+        <div class="mermaid-trigger-banner hidden" id="mermaid-trigger-banner" style="margin-bottom: 12px;">
+          <button type="button" class="btn-open-mermaid-modal" id="btn-open-mermaid-modal" title="Bấm để mở Pop-up Sơ đồ tư duy trực quan">
+            <div class="mm-btn-left">
+              <span class="mm-icon">📊</span>
+              <span class="mm-text"><strong>Sơ đồ tư duy trực quan (Mermaid Mindmap)</strong> — Bấm để mở Pop-up phân tích logic</span>
+            </div>
+            <span class="mm-arrow">↗ Mở Pop-up</span>
+          </button>
+        </div>
+
         <!-- ================= RESPONSE INPUT AREA ================= -->
         <!-- 1. Multiple-Choice Response Area (A, B, C, D) -->
         <div class="response-area" id="mcq-response-area">
-          <!-- Trigger Mermaid Mindmap Pop-up (Visible when question finished & has Mermaid - Ngay trên lựa chọn A) -->
-          <div class="mermaid-trigger-banner hidden" id="mermaid-trigger-banner">
-            <button type="button" class="btn-open-mermaid-modal" id="btn-open-mermaid-modal" title="Bấm để mở Pop-up Sơ đồ tư duy trực quan">
-              <div class="mm-btn-left">
-                <span class="mm-icon">📊</span>
-                <span class="mm-text"><strong>Sơ đồ tư duy trực quan (Mermaid Mindmap)</strong> — Bấm để mở Pop-up phân tích logic</span>
-              </div>
-              <span class="mm-arrow">↗ Mở Pop-up</span>
-            </button>
-          </div>
-
+          <div class="mcq-prompt-box hidden" id="mcq-prompt-box"></div>
           <div class="options-container" id="options-container">
             <!-- Dynamically populated options A, B, C, D -->
           </div>
