@@ -10,11 +10,33 @@ const LEGACY_STORAGE_KEY = "hsg_24hanoi_student_state_v1";
 
 const TESTS_MANIFEST_DEFAULT = [
   {
+    id: "26-bacninh",
+    code: "26bacninh",
+    title: "Kỳ thi Chọn Học sinh Giỏi Cấp Tỉnh Lớp 9 Bắc Ninh (Năm học 2025 - 2026)",
+    short_title: "Bắc Ninh 2026 (HSG 9)",
+    badge: "Mới nhất",
+    date: "2025 - 2026",
+    dataFile: "data/26bacninh.json",
+    pdfDriveId: "1Sy4hAVeBjN0_J3dzxU7MFfhFv95kUF6V",
+    pdfPreviewUrl: "https://drive.google.com/file/d/1Sy4hAVeBjN0_J3dzxU7MFfhFv95kUF6V/preview",
+    pdfViewUrl: "https://drive.google.com/file/d/1Sy4hAVeBjN0_J3dzxU7MFfhFv95kUF6V/view",
+    pdfPath: "https://drive.google.com/file/d/1Sy4hAVeBjN0_J3dzxU7MFfhFv95kUF6V/preview",
+    poster: "poster.png",
+    total_questions: 106,
+    time_minutes: 150,
+    has_audio: true,
+    audio_part1: "audio/bacninh26_part1.mp3",
+    audio_part2: "audio/bacninh26_part2.mp3",
+    audio_part3: "audio/bacninh26_part3.mp3",
+    storageKey: "hsg_26bacninh_student_state_v1",
+    description: "Đề thi chính thức HSG Cấp Tỉnh Lớp 9 Bắc Ninh năm học 2025 - 2026 (150 phút, thang 20.0đ) gồm Audio Listening 3 phần & Transcript, Word Form, Sửa lỗi sai Virtual Doctors, Đọc hiểu AI Slop/Nhân học & Essay Band 9."
+  },
+  {
     id: "26-nghean",
     code: "26nghean",
     title: "Kỳ thi Chọn Học sinh Giỏi Tỉnh Lớp 9 Nghệ An (Năm học 2025 - 2026 — Bảng A)",
     short_title: "Nghệ An 2026 (HSG 9)",
-    badge: "Mới nhất",
+    badge: "Chính thức",
     date: "2025 - 2026",
     dataFile: "data/26nghean.json",
     pdfDriveId: "17g8Ot_nUu842UeRpB9rVAKuLQTl1Uf39",
@@ -95,6 +117,7 @@ function detectInitialTestId() {
     const paramTest = urlParams.get("test");
     if (paramTest) {
       const clean = paramTest.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (clean.includes("26bacninh") || clean.includes("bacninh")) return "26-bacninh";
       if (clean.includes("26nghean") || clean.includes("nghean")) return "26-nghean";
       if (clean.includes("b2") || clean.includes("placement") || clean.includes("loc")) return "b2-placement";
       if (clean.includes("23hcm") || clean.includes("hcm")) return "23-hcm";
@@ -102,6 +125,7 @@ function detectInitialTestId() {
       return paramTest;
     }
     const hash = window.location.hash || "";
+    if (hash.includes("26bacninh") || hash.includes("bacninh")) return "26-bacninh";
     if (hash.includes("26nghean") || hash.includes("nghean")) return "26-nghean";
     if (hash.includes("b2") || hash.includes("placement") || hash.includes("loc")) return "b2-placement";
     if (hash.includes("23hcm") || hash.includes("hcm")) return "23-hcm";
@@ -110,7 +134,7 @@ function detectInitialTestId() {
     const saved = localStorage.getItem("hsg_selected_test_id");
     if (saved) return saved;
   } catch (e) {}
-  return "26-nghean";
+  return "26-bacninh";
 }
 
 // Application State
@@ -169,6 +193,15 @@ function getActiveTestMeta() {
 
 function getInitialTimerForTest(testMeta) {
   const meta = testMeta || getActiveTestMeta();
+  if (meta && (meta.id === "26-bacninh" || meta.code === "26bacninh")) {
+    return {
+      "LISTENING_PHONETICS": 25 * 60,
+      "LEXICO_GRAMMAR": 35 * 60,
+      "READING_COMPREHENSION": 50 * 60,
+      "WRITING_TRANSFORMATION": 40 * 60,
+      "ALL": 150 * 60
+    };
+  }
   if (meta && (meta.id === "26-nghean" || meta.code === "26nghean")) {
     return {
       "LISTENING_PHONETICS": 35 * 60,
