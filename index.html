@@ -16,10 +16,10 @@
   <script src="data/tests.js"></script>
   <!-- AceSAT 1,000 Vocabulary Dataset (100 Word Lists) -->
   <script src="data/vocab.js"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="theme-bluebook">
@@ -37,14 +37,18 @@
             <span class="badge-letter g-yellow">G</span>
           </div>
           <div class="brand-text">
-            <span class="brand-title">HSG English Master — Luyện Thi Chuyên Anh & Học Sinh Giỏi</span>
-            <span class="brand-badge" id="home-brand-badge">Hà Nội 2024 • Đề Thi Chính Thức</span>
+            <span class="brand-title">HSG English Master • Chuyên Anh &amp; HSG</span>
+            <span class="brand-badge" id="home-brand-badge">Bắc Ninh 2026 (HSG 9) • Mới nhất</span>
           </div>
         </div>
         <div class="home-nav-actions">
+          <button type="button" class="btn-home-dict" id="btn-home-open-dict" title="Mở Từ điển Cambridge & Sổ tay từ vựng C1-C2 (Phím D)">
+            <span>📖</span>
+            <span>Từ điển Cambridge</span>
+          </button>
           <button type="button" class="btn-home-vocab" id="btn-home-open-vocab" title="Kho Từ Vựng Chuyên Anh (C1-C2 Academic Lexicon)" onclick="if(window.openAceSATVocabModal){window.openAceSATVocabModal('practice');}else{document.getElementById('modal-acesat-vocab')?.classList.remove('hidden');}">
             <span>📚</span>
-            <span>Kho Từ Vựng: 1,000 Từ C1-C2</span>
+            <span>Kho 1,000 Từ C1-C2</span>
             <span class="vocab-badge-count">100 Lists</span>
           </button>
           <div class="exam-picker-wrap">
@@ -61,25 +65,11 @@
     <main class="home-main">
       <div class="home-container">
         
-        <!-- Hero Section: Left Content & Right Poster -->
+        <!-- Hero Section: Symmetrical Material 3 Student Card (Left) & Headline + Poster Showcase (Right) -->
         <section class="hero-grid">
           
-          <!-- Left: Hero Headline & Material Form -->
-          <div class="hero-content">
-            <div class="hero-eyebrow">
-              <span class="pill-sparkle">✨ LUYỆN THI HỌC SINH GIỎI TIẾNG ANH LỚP 9 & THPT CHUYÊN</span>
-            </div>
-            
-            <h1 class="hero-title" id="hero-main-title">
-              HSG English Practice<br>
-              <span class="text-gradient" id="hero-title-gradient">Kỳ Thi HSG TP. Hà Nội 2024</span>
-            </h1>
-            
-            <p class="hero-desc" id="hero-main-desc">
-              Hệ thống luyện thi tương tác toàn diện: Tích hợp đề thi PDF gốc, Audio Listening chuẩn, 105 câu hỏi (Nghe, Ngữ âm, Ngữ pháp, Từ vựng, Điền từ, Đọc hiểu, Biến đổi câu, Viết luận) kèm gợi ý Socratic 4 tầng tư duy và sơ đồ tư duy Mermaid.
-            </p>
-
-            <!-- Material 3 Student Profile Card -->
+          <!-- Left: Material 3 Frosted Glass Student Profile Card -->
+          <div class="hero-form-column">
             <div class="material-card hero-form-card">
               <div class="card-header-clean">
                 <h3>Thông Tin Thí Sinh</h3>
@@ -112,31 +102,44 @@
                     <span>Bắt Đầu Làm Bài Ngay 🚀</span>
                   </button>
                   <button type="button" class="btn-google-tonal btn-large" id="btn-home-view-guide">
-                    <span>📖 Quy Tắc & Hướng Dẫn</span>
+                    <span>📖 Quy Tắc &amp; Hướng Dẫn</span>
                   </button>
                 </div>
               </form>
             </div>
           </div>
 
-          <!-- Right: Hero Poster Showcase -->
+          <!-- Right: Cohesive Headline & Poster Showcase -->
           <div class="hero-poster-wrapper">
+            <div class="hero-eyebrow">
+              <span class="pill-sparkle">✨ LUYỆN THI HỌC SINH GIỎI TIẾNG ANH LỚP 9 &amp; THPT CHUYÊN</span>
+            </div>
+
+            <h1 class="hero-title" id="hero-main-title">
+              HSG English Practice<br>
+              <span class="text-gradient" id="hero-title-gradient">Bắc Ninh 2026 (HSG 9)</span>
+            </h1>
+
+            <p class="hero-desc" id="hero-main-desc">
+              Hệ thống luyện thi tương tác toàn diện: Đề thi PDF gốc, Audio Listening 3 phần &amp; Transcript, Từ điển Cambridge tra cứu tức thì, gợi ý Socratic 4 tầng tư duy và sơ đồ tư duy Mermaid.
+            </p>
+
             <div class="poster-card">
               <div class="poster-img-container">
                 <img id="hero-poster-img" src="poster.png" alt="HSG English Practice Poster" class="hero-poster-img">
               </div>
               <div class="poster-caption">
                 <div class="caption-info">
-                  <a href="https://edudirectory.withgoogle.com/profiles/5087615831769088" target="_blank" rel="noopener noreferrer" style="color: #1e293b; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>Designed by Mike Pham Bá Hong Son - Google for Education Innovator</span>
-                    <span style="color: #1a73e8;">↗</span>
+                  <a href="https://edudirectory.withgoogle.com/profiles/5087615831769088" target="_blank" rel="noopener noreferrer" class="hero-author-link">
+                    <span>Designed by Mike Pham Bá Hong Son • Google for Education Innovator</span>
+                    <span class="author-arrow">↗</span>
                   </a>
                 </div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                  <a id="btn-hero-drive-pdf" href="pdf/24-hanoi-de-thi.pdf" target="_blank" rel="noopener noreferrer" class="btn-open-drive-pill" style="background: #e8f0fe; color: #1a73e8; border: 1px solid #bfdbfe;" title="Mở đề thi PDF gốc">
+                <div class="poster-actions-pills">
+                  <a id="btn-hero-drive-pdf" href="https://drive.google.com/file/d/1Sy4hAVeBjN0_J3dzxU7MFfhFv95kUF6V/view" target="_blank" rel="noopener noreferrer" class="btn-open-drive-pill" title="Mở đề thi PDF gốc">
                     📄 Mở PDF Đề Gốc ↗
                   </a>
-                  <a href="https://edudirectory.withgoogle.com/profiles/5087615831769088" target="_blank" rel="noopener noreferrer" class="btn-open-drive-pill" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;" title="Hồ sơ chính thức trên Google Directory">
+                  <a href="https://edudirectory.withgoogle.com/profiles/5087615831769088" target="_blank" rel="noopener noreferrer" class="btn-open-profile-pill" title="Hồ sơ chính thức trên Google Directory">
                     🎓 Google Profile ↗
                   </a>
                 </div>
@@ -313,9 +316,9 @@
               <p>Khơi gợi manh mối, phân tích ngữ cảnh, vạch trần cạm bẫy HSG và giải thích chi tiết logic đáp án.</p>
             </div>
             <div class="feature-card">
-              <div class="feat-icon-wrap bg-amber-tint">📝</div>
-              <h4>Sổ Thử Sai & Từ Vựng Thông Minh</h4>
-              <p>Tự động ghi chép phân tích thử sai, phản tư bẫy đề thi HSG và lưu trữ từ vựng C1-C2 kèm phát âm bản xứ.</p>
+              <div class="feat-icon-wrap bg-amber-tint">📖</div>
+              <h4>Từ Điển Cambridge &amp; Sổ Thử Sai</h4>
+              <p>Tra cứu nghĩa, phiên âm IPA, phát âm UK/US tức thì (nhấp đúp từ hoặc phím D), đồng bộ Sổ Từ Mới &amp; Sổ Thử Sai thông minh.</p>
             </div>
             <div class="feature-card">
               <div class="feat-icon-wrap bg-purple-tint">☁️</div>
@@ -350,7 +353,8 @@
 
     <!-- Top Bluebook App Bar -->
     <header class="bluebook-header">
-      <div class="header-section-info">
+      <!-- Zone A: Exam & Navigation Context (Left Island) -->
+      <div class="header-section-info header-band band-navigation">
         <button class="btn-home" id="btn-home" title="Về trang chủ / Hướng dẫn làm bài">
           <span class="home-icon">🏠</span>
           <span class="home-text">Trang chủ</span>
@@ -362,72 +366,86 @@
         </div>
         <div class="module-selector-wrap">
           <select id="select-active-module">
-            <option value="ALL">Toàn Bộ Đề Thi (105 Câu + Luận)</option>
-            <option value="LISTENING_PHONETICS">Phần 1: Listening & Phonetics (Câu 1 - 25)</option>
-            <option value="LEXICO_GRAMMAR">Phần 2: Lexico - Grammar (Câu 26 - 65)</option>
-            <option value="READING_COMPREHENSION">Phần 3: Reading Comprehension (Câu 66 - 95)</option>
-            <option value="WRITING_TRANSFORMATION">Phần 4: Writing & Transformation (Câu 96 - 105)</option>
+            <option value="ALL">Toàn Bộ Đề Thi</option>
+            <option value="LISTENING_PHONETICS">Phần 1: Listening</option>
+            <option value="LEXICO_GRAMMAR">Phần 2: Lexico - Grammar</option>
+            <option value="READING_COMPREHENSION">Phần 3: Reading Comprehension</option>
+            <option value="WRITING_TRANSFORMATION">Phần 4: Writing</option>
           </select>
         </div>
       </div>
 
-    <!-- Center Timer with Hide/Show Toggle (Digital SAT Standard) -->
-    <div class="header-timer">
-      <div class="timer-display" id="timer-display">32:00</div>
-      <button class="btn-timer-action" id="btn-timer-toggle-view" title="Ẩn / Hiện đồng hồ">Hide</button>
-      <button class="btn-timer-action" id="btn-timer-pause" title="Tạm dừng / Tiếp tục">⏸️</button>
-    </div>
-
-    <!-- Right Utility Tools (Smart Icon Bar) -->
-    <div class="header-tools">
-      <button class="tool-btn btn-audio-tool hidden" id="btn-header-audio" title="Bật / Dừng Audio Nghe (Phần Listening)">
-        <span class="tool-icon" id="header-audio-icon">🎧</span>
-        <span class="tool-text" id="header-audio-text">Audio</span>
-      </button>
-      <button class="tool-btn btn-zen-toggle" id="btn-toggle-zen" title="Bật/Tắt Chế độ Tập trung Zen Mode (Phím Z)">
-        <span class="tool-icon">🧘</span>
-        <span class="tool-text">Zen</span>
-      </button>
-      <button class="tool-btn" id="btn-open-calc" title="Mở máy tính vẽ đồ thị Desmos">
-        <span class="tool-icon">🧮</span>
-        <span class="tool-text">Calculator</span>
-      </button>
-      <button class="tool-btn" id="btn-open-ref" title="Mở bảng công thức Toán SAT">
-        <span class="tool-icon">📐</span>
-        <span class="tool-text">Reference</span>
-      </button>
-      <button class="tool-btn" id="btn-toggle-scratchpad" title="Bảng nháp Whiteboard">
-        <span class="tool-icon">✏️</span>
-        <span class="tool-text">Scratchpad</span>
-      </button>
-      <button class="tool-btn" id="btn-open-error-log" title="Sổ tay Thử sai Socratic (Nhật ký lỗi sai)">
-        <span class="tool-icon">📓</span>
-        <span class="tool-text">Sổ thử sai</span>
-        <span class="badge" id="badge-error-count">0</span>
-      </button>
-      <button class="tool-btn btn-vocab-tool" id="btn-open-vocab" title="Kho 1,000 Từ Vựng SAT (AceSAT Hub)" onclick="if(window.openAceSATVocabModal){window.openAceSATVocabModal('practice');}else{document.getElementById('modal-acesat-vocab')?.classList.remove('hidden');}">
-        <span class="tool-icon">📚</span>
-        <span class="tool-text">Từ vựng</span>
-      </button>
-      <button class="tool-btn btn-export" id="btn-export-excel" title="Xuất kết quả riêng của em ra Excel">
-        <span class="tool-icon">📥</span>
-        <span class="tool-text">Xuất Excel</span>
-      </button>
-      <button class="tool-btn btn-reset-test" id="btn-reset-test" title="Đặt lại và làm lại bài thi từ đầu">
-        <span class="tool-icon">🔄</span>
-        <span class="tool-text">Làm lại</span>
-      </button>
-      <button class="tool-btn btn-finish-test" id="btn-finish-test" title="Hoàn thành bài thi và gửi báo cáo về email">
-        <span class="tool-icon">🏁</span>
-        <span class="tool-text">Hoàn thành</span>
-      </button>
-      <div class="header-student-badge" id="header-student-badge" title="Thông tin học sinh (Bấm để chỉnh sửa)">
-        <span class="badge-icon tool-icon">👤</span>
-        <span class="badge-name tool-text" id="header-student-name">Học sinh</span>
-        <button class="btn-edit-student" id="btn-edit-student" title="Sửa tên / email">✏️</button>
+      <!-- Zone B: Center Timer Cluster -->
+      <div class="header-timer-cluster header-band band-timer">
+        <div class="header-timer">
+          <span class="timer-icon">⏱️</span>
+          <div class="timer-display" id="timer-display">32:00</div>
+          <button class="btn-timer-action" id="btn-timer-toggle-view" title="Ẩn / Hiện đồng hồ">Hide</button>
+          <button class="btn-timer-action" id="btn-timer-pause" title="Tạm dừng / Tiếp tục">⏸️</button>
+        </div>
+        <button class="tool-btn btn-reset-test header-cluster-reset" id="btn-reset-test" title="Đặt lại và làm lại bài thi từ đầu">
+          <span class="tool-icon">🔄</span>
+          <span class="tool-text">Làm lại</span>
+        </button>
       </div>
-    </div>
-  </header>
+
+      <!-- Zone C: Functional Utilities & Cognitive Tools (Right Island) -->
+      <div class="header-tools">
+        <!-- Pod 1: Focus & Audio Listening -->
+        <div class="tools-cluster cluster-focus-badges" title="Zen Focus &amp; Audio Listening">
+          <button class="tool-btn btn-zen-toggle" id="btn-toggle-zen" title="Bật/Tắt Chế độ Tập trung Zen Mode (Phím Z)">
+            <span class="tool-icon">🧘</span>
+            <span class="tool-text">Zen</span>
+          </button>
+          <button class="tool-btn btn-audio-tool hidden" id="btn-header-audio" title="Bật / Dừng Audio Nghe (Phần Listening)">
+            <span class="tool-icon" id="header-audio-icon">🎧</span>
+            <span class="tool-text" id="header-audio-text">Audio</span>
+          </button>
+        </div>
+
+        <!-- Pod 2: Từ điển Cambridge, Sổ thử sai & Kho 1,000 Từ C1-C2 -->
+        <div class="tools-cluster cluster-learning-errors" title="Từ điển Cambridge, Sổ thử sai &amp; 1,000 Từ C1-C2">
+          <button class="tool-btn btn-dict-tool" id="btn-open-dict" title="Từ điển Cambridge &amp; Tra từ C1-C2 (Phím D)">
+            <span class="tool-icon">📖</span>
+            <span class="tool-text">Từ điển</span>
+          </button>
+          <button class="tool-btn btn-error-log-tool" id="btn-open-error-log" title="Sổ tay Thử sai &amp; Từ vựng Thông minh (Phím N)">
+            <span class="tool-icon">📓</span>
+            <span class="tool-text">Sổ thử sai</span>
+            <span class="badge" id="badge-error-count">0</span>
+          </button>
+          <button class="tool-btn btn-vocab-tool" id="btn-open-vocab" title="Kho 1,000 Từ Vựng C1-C2" onclick="if(window.openAceSATVocabModal){window.openAceSATVocabModal('practice');}else{document.getElementById('modal-acesat-vocab')?.classList.remove('hidden');}">
+            <span class="tool-icon">📚</span>
+            <span class="tool-text">Từ vựng</span>
+          </button>
+        </div>
+
+        <!-- Pod 3: Scratchpad & Xuất Excel -->
+        <div class="tools-cluster cluster-math-workspace" title="Bảng nháp Whiteboard &amp; Xuất báo cáo Excel">
+          <button class="tool-btn btn-scratchpad-tool" id="btn-toggle-scratchpad" title="Bảng nháp Whiteboard">
+            <span class="tool-icon">✏️</span>
+            <span class="tool-text">Scratchpad</span>
+          </button>
+          <button class="tool-btn btn-export" id="btn-export-excel" title="Xuất kết quả riêng của em ra Excel">
+            <span class="tool-icon">📥</span>
+            <span class="tool-text">Xuất Excel</span>
+          </button>
+        </div>
+
+        <!-- Pod 4: Hoàn thành bài thi & Thí sinh -->
+        <div class="tools-cluster cluster-lang-aar" title="Nộp bài &amp; Thông tin thí sinh">
+          <button class="tool-btn btn-finish-test btn-aar-prominent" id="btn-finish-test" title="Hoàn thành bài thi và gửi báo cáo về email">
+            <span class="tool-icon aar-icon">🏁</span>
+            <span class="aar-btn-text">Hoàn thành</span>
+          </button>
+          <div class="header-student-badge" id="header-student-badge" title="Thông tin học sinh (Bấm để chỉnh sửa)">
+            <span class="badge-icon tool-icon">👤</span>
+            <span class="badge-name tool-text" id="header-student-name">Học sinh</span>
+            <button class="btn-edit-student" id="btn-edit-student" title="Sửa tên / email">✏️</button>
+          </div>
+        </div>
+      </div>
+    </header>
 
   <!-- Floating Zen Mode Status Capsule (Visible only in Zen Mode) -->
   <div class="zen-floating-pill hidden" id="zen-floating-pill">
@@ -436,7 +454,7 @@
     <div class="zen-timer-wrap">
       <span class="zen-timer-display" id="zen-timer-display">32:00</span>
     </div>
-    <button type="button" class="zen-btn-calc" id="zen-btn-calc" title="Mở nhanh máy tính Desmos">🧮 Calc</button>
+    <button type="button" class="zen-btn-calc zen-btn-dict" id="zen-btn-dict" title="Mở nhanh Từ điển Cambridge (Phím D)">📖 Từ điển</button>
     <button type="button" class="btn-exit-zen" id="btn-exit-zen" title="Thoát Chế độ Tập trung (Phím Z)">✕ Thoát (Z)</button>
   </div>
 
@@ -529,6 +547,10 @@
           <button type="button" class="btn-quick-add-vocab" id="btn-quick-add-vocab" title="Ghi từ mới câu này vào sổ tay thông minh (Phím tắt: V)">
             <span class="icon">📖</span>
             <span>+ Ghi từ mới</span>
+          </button>
+          <button type="button" class="btn-quick-add-vocab btn-quick-dict" id="btn-q-dictionary" title="Tra cứu nhanh từ điển Cambridge hoặc nhấp đúp vào từ tiếng Anh (Phím D)">
+            <span class="icon">🔍</span>
+            <span>Tra từ điển (D)</span>
           </button>
         </div>
 
@@ -643,7 +665,7 @@
           <!-- Tier 4: Strategic Tip & Formula -->
           <div class="hint-card hint-t4" id="hint-card-4">
             <div class="hint-head" id="hint-head-4">
-              <span class="hint-title">✨ Strategic Tip & Công thức chuẩn College Board</span>
+              <span class="hint-title">✨ Strategic Tip &amp; Mẹo làm bài HSG</span>
               <span class="hint-icon">▼</span>
             </div>
             <div class="hint-content collapsed" id="hint-content-4">
@@ -716,61 +738,139 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: DESMOS GRAPHING CALCULATOR ================= -->
-  <div class="draggable-calc-modal hidden" id="modal-calculator">
-    <div class="calc-modal-header" id="calc-modal-header" title="Kéo thanh tiêu đề để di chuyển máy tính Desmos đến bất kỳ vị trí nào trên màn hình (Nhấp đúp để đặt lại góc trên bên phải)">
+  <!-- ================= MODAL: CAMBRIDGE DICTIONARY (DRAGGABLE & RESIZABLE) ================= -->
+  <div class="draggable-calc-modal draggable-dict-modal hidden" id="modal-dictionary" role="dialog" aria-label="Từ điển Cambridge">
+    <div class="calc-modal-header dict-modal-header" id="dict-modal-header" title="Kéo thanh tiêu đề để di chuyển từ điển đến bất kỳ vị trí nào (Nhấp đúp để đặt lại góc trên bên phải)">
       <div class="calc-header-title">
         <span class="calc-drag-handle" title="Kéo để di chuyển">⠿</span>
-        <span>🧮 Desmos | Graphing Calculator (Digital SAT Standard)</span>
+        <span class="dict-header-badge">CAMBRIDGE</span>
+        <span>📖 Từ Điển Cambridge &amp; Kho C1-C2 HSG</span>
       </div>
-      <button class="btn-close-modal" id="btn-close-calculator" title="Đóng máy tính Desmos">✕</button>
+      <div class="dict-header-actions">
+        <button type="button" class="btn-close-modal" id="btn-close-dictionary" title="Đóng Từ điển (Esc)">✕</button>
+      </div>
     </div>
-    <div class="calc-modal-body">
-      <iframe src="https://www.desmos.com/calculator" frameborder="0"></iframe>
-    </div>
-  </div>
+    <div class="dict-modal-body" id="dict-modal-body">
+      <!-- Search Bar -->
+      <div class="dict-search-bar">
+        <div class="dict-search-input-wrap">
+          <span class="dict-search-icon">🔍</span>
+          <input type="text" id="dict-search-input" placeholder="Tra cứu từ tiếng Anh (vd: ubiquitous, mitigate, bolster)..." autocomplete="off" spellcheck="false">
+          <button type="button" class="dict-clear-btn hidden" id="dict-btn-clear" title="Xóa">✕</button>
+        </div>
+        <button type="button" class="dict-search-submit" id="dict-btn-search">Tra từ</button>
+        <a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener noreferrer" class="dict-cambridge-link-btn" id="dict-btn-cambridge-direct" title="Mở trực tiếp trên trang chủ Cambridge Dictionary">
+          <span>Cambridge ↗</span>
+        </a>
+      </div>
 
-  <!-- ================= MODAL: SAT MATH REFERENCE SHEET ================= -->
-  <div class="modal-overlay hidden" id="modal-reference">
-    <div class="modal-card ref-modal-card">
-      <div class="modal-card-header">
-        <h3>📐 College Board Digital SAT Math Reference Sheet</h3>
-        <button class="btn-close-modal" id="btn-close-reference">✕</button>
+      <!-- Quick C1-C2 Vocab Chips -->
+      <div class="dict-chips-scroll" id="dict-chips-container">
+        <span class="dict-chips-label">🎯 Từ C1-C2 hay gặp:</span>
+        <button type="button" class="dict-chip" data-word="ubiquitous">ubiquitous</button>
+        <button type="button" class="dict-chip" data-word="mitigate">mitigate</button>
+        <button type="button" class="dict-chip" data-word="substantiate">substantiate</button>
+        <button type="button" class="dict-chip" data-word="ephemeral">ephemeral</button>
+        <button type="button" class="dict-chip" data-word="ambiguous">ambiguous</button>
+        <button type="button" class="dict-chip" data-word="scrutinize">scrutinize</button>
+        <button type="button" class="dict-chip" data-word="pragmatic">pragmatic</button>
+        <button type="button" class="dict-chip" data-word="tenuous">tenuous</button>
+        <button type="button" class="dict-chip" data-word="inadvertently">inadvertently</button>
+        <button type="button" class="dict-chip" data-word="alleviate">alleviate</button>
+        <button type="button" class="dict-chip" data-word="resilient">resilient</button>
+        <button type="button" class="dict-chip" data-word="corroborate">corroborate</button>
       </div>
-      <div class="modal-card-body ref-content">
-        <div class="ref-grid">
-          <div class="ref-box">
-            <h4>Circle</h4>
-            <p>Area: \( A = \pi r^2 \)</p>
-            <p>Circumference: \( C = 2\pi r \)</p>
+
+      <!-- Split Layout: Left Column (Dictionary) | Right Column (Vocab Notes) -->
+      <div class="dict-split-layout">
+        <!-- LEFT COLUMN: Dictionary Search & Content Output Area -->
+        <div class="dict-content-scroll dict-main-pane" id="dict-content-area">
+          <!-- Initial Welcome State -->
+          <div class="dict-welcome-state" id="dict-welcome-state">
+            <div class="dict-welcome-icon">📚</div>
+            <h4>Từ Điển Học Thuật Cambridge &amp; Kho Từ Vựng C1-C2</h4>
+            <p>Nhập từ khóa vào ô tìm kiếm, chọn một từ gợi ý phía trên hoặc <strong>nhấp đúp vào bất kỳ từ tiếng Anh nào</strong> trong đề thi để xem định nghĩa, phiên âm IPA, phát âm UK/US và ví dụ.</p>
+            <div class="dict-welcome-tip">
+              💡 <strong>Mẹo:</strong> Nghĩa &amp; phiên âm hiển thị bên trái; khung bên phải giúp em lưu ngay từ vựng vào <strong>Sổ Từ Mới</strong> cá nhân (đồng bộ với Sổ thử sai &amp; Flashcard).
+            </div>
+            <div class="dict-welcome-notes-shortcut">
+              <button type="button" class="btn-welcome-open-notes" id="btn-welcome-open-notes">
+                <span>📝 Mở Sổ Từ Mới Đã Lưu (<span id="welcome-saved-count">0</span>)</span>
+              </button>
+            </div>
           </div>
-          <div class="ref-box">
-            <h4>Rectangle & Triangle</h4>
-            <p>Rectangle Area: \( A = lw \)</p>
-            <p>Triangle Area: \( A = \frac{1}{2}bh \)</p>
+
+          <!-- Dynamic Results Container -->
+          <div class="dict-result-container hidden" id="dict-result-container"></div>
+
+          <!-- Loading State -->
+          <div class="dict-loading-state hidden" id="dict-loading-state">
+            <div class="spinner"></div>
+            <span>Đang tra cứu từ điển học thuật...</span>
           </div>
-          <div class="ref-box">
-            <h4>Pythagorean Theorem</h4>
-            <p>\( c^2 = a^2 + b^2 \)</p>
+
+          <!-- Error / Fallback State -->
+          <div class="dict-error-state hidden" id="dict-error-state">
+            <div class="dict-error-icon">🔍</div>
+            <h4 id="dict-error-title">Không tìm thấy từ khóa</h4>
+            <p id="dict-error-desc">Em hãy kiểm tra lại chính tả hoặc mở tra cứu trực tiếp trên Cambridge Dictionary chính thức.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cambridge-fallback" id="dict-cambridge-fallback-link">
+              Mở trên Cambridge Dictionary ↗
+            </a>
           </div>
-          <div class="ref-box">
-            <h4>Special Right Triangles</h4>
-            <p>\( 45^\circ - 45^\circ - 90^\circ \): \( x : x : x\sqrt{2} \)</p>
-            <p>\( 30^\circ - 60^\circ - 90^\circ \): \( x : x\sqrt{3} : 2x \)</p>
+        </div>
+
+        <!-- RIGHT COLUMN: Vocabulary Note Taking & Saved Drawer -->
+        <div class="dict-side-notes-pane" id="dict-side-notes-pane">
+          <!-- Note Taking Section -->
+          <div class="dict-note-box" id="dict-note-box">
+            <div class="dict-note-header">
+              <div class="dict-note-title">
+                <span class="dict-note-icon">📝</span>
+                <strong>Lưu Từ Vào Sổ Từ Mới</strong>
+              </div>
+              <button type="button" class="btn-toggle-saved-notes" id="btn-toggle-saved-notes" title="Mở danh sách từ vựng đã lưu">
+                <span>📚 Từ đã lưu (<span id="dict-saved-count">0</span>)</span>
+              </button>
+            </div>
+            <div class="dict-note-form" id="dict-note-form">
+              <div class="dict-note-inputs-row">
+                <div class="dict-note-field dict-field-word">
+                  <label for="dict-input-note-word">Từ vựng (Word) <span class="req">*</span></label>
+                  <input type="text" id="dict-input-note-word" class="dict-note-input" placeholder="vd: bolster" autocomplete="off">
+                </div>
+                <div class="dict-note-field dict-field-pos">
+                  <label for="dict-input-note-pos">Từ loại &amp; Phiên âm IPA</label>
+                  <input type="text" id="dict-input-note-pos" class="dict-note-input" placeholder="vd: verb • /ˈboʊl.stɚ/" autocomplete="off">
+                </div>
+              </div>
+              <div class="dict-note-field">
+                <label for="dict-input-note-meaning">Nghĩa tiếng Việt &amp; Collocations / Ngữ cảnh HSG <span class="req">*</span></label>
+                <textarea id="dict-input-note-meaning" class="dict-note-textarea" rows="3" placeholder="Nhập nghĩa tiếng Việt, collocation đi kèm, sắc thái hoặc câu ví dụ trong đề..."></textarea>
+              </div>
+              <div class="dict-note-actions">
+                <button type="button" class="btn-save-vocab-note" id="btn-save-vocab-note">
+                  <span>💾 Lưu Vào Sổ Từ Mới</span>
+                </button>
+                <span class="dict-note-toast hidden" id="dict-note-toast">✓ Đã lưu vào sổ từ vựng cá nhân!</span>
+              </div>
+            </div>
           </div>
-          <div class="ref-box">
-            <h4>Volume Formulas</h4>
-            <p>Rectangular Prism: \( V = lwh \)</p>
-            <p>Cylinder: \( V = \pi r^2 h \)</p>
-            <p>Sphere: \( V = \frac{4}{3}\pi r^3 \)</p>
-            <p>Cone: \( V = \frac{1}{3}\pi r^2 h \)</p>
-            <p>Pyramid: \( V = \frac{1}{3}lwh \)</p>
-          </div>
-          <div class="ref-box">
-            <h4>Key Facts</h4>
-            <p>• The number of degrees of arc in a circle is 360.</p>
-            <p>• The number of radians of arc in a circle is \( 2\pi \).</p>
-            <p>• The sum of the measures in degrees of the angles of a triangle is 180.</p>
+
+          <!-- Saved Vocabulary Notes Drawer -->
+          <div class="dict-saved-notes-drawer hidden" id="dict-saved-notes-drawer">
+            <div class="dict-saved-drawer-header">
+              <div class="dict-drawer-title">
+                <span>📖 Sổ Từ Mới Của Em (<span id="dict-drawer-count">0</span>)</span>
+              </div>
+              <div class="dict-drawer-actions">
+                <button type="button" class="btn-export-vocab-notes" id="btn-export-vocab-notes" title="Tải xuống danh sách từ vựng (Excel)">📥 Xuất Excel</button>
+                <button type="button" class="btn-close-saved-drawer" id="btn-close-saved-drawer" title="Đóng danh sách">✕ Đóng</button>
+              </div>
+            </div>
+            <div class="dict-saved-notes-list" id="dict-saved-notes-list">
+              <!-- Dynamically populated saved words -->
+            </div>
           </div>
         </div>
       </div>
@@ -1509,7 +1609,7 @@
                 <select id="select-fb-category" class="g-input" required>
                   <option value="🎯 Báo lỗi câu hỏi / Đáp án">🎯 Báo lỗi câu hỏi / Đáp án đề thi</option>
                   <option value="💡 Đề xuất tính năng mới">💡 Đề xuất tính năng & trải nghiệm mới</option>
-                  <option value="⚡ Lỗi giao diện / Kỹ thuật / Desmos">⚡ Lỗi giao diện / Kỹ thuật / Desmos</option>
+                  <option value="⚡ Lỗi giao diện / Kỹ thuật / Audio">⚡ Lỗi giao diện / Kỹ thuật / Audio</option>
                   <option value="📝 Góp ý chung & Đánh giá">📝 Góp ý chung & Đánh giá phương pháp</option>
                 </select>
               </div>
@@ -1594,7 +1694,7 @@
             <span class="mermaid-badge-tag">📊 SƠ ĐỒ TƯ DUY TRỰC QUAN</span>
             <h3 id="mermaid-modal-title">Mindmap Phân Tích Logic & Loại Trừ</h3>
           </div>
-          <p class="header-sub-desc" id="mermaid-modal-subtitle">Trực quan hóa cấu trúc câu hỏi, bản chất vấn đề và chiến lược tư duy College Board</p>
+          <p class="header-sub-desc" id="mermaid-modal-subtitle">Trực quan hóa cấu trúc câu hỏi, bản chất ngữ pháp và chiến lược tư duy HSG</p>
         </div>
         <div class="mermaid-modal-actions">
           <div class="mermaid-zoom-toolbar" id="mermaid-zoom-toolbar">

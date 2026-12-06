@@ -300,6 +300,7 @@ const DOM = {
   targetChipsContainer: document.getElementById("target-chips-container"),
   btnHomeStartPractice: document.getElementById("btn-home-start-practice"),
   btnHomeViewGuide: document.getElementById("btn-home-view-guide"),
+  btnHomeOpenDict: document.getElementById("btn-home-open-dict"),
 
   // Practice Header
   btnHome: document.getElementById("btn-home"),
@@ -307,8 +308,7 @@ const DOM = {
   timerDisplay: document.getElementById("timer-display"),
   btnTimerToggleView: document.getElementById("btn-timer-toggle-view"),
   btnTimerPause: document.getElementById("btn-timer-pause"),
-  btnOpenCalc: document.getElementById("btn-open-calc"),
-  btnOpenRef: document.getElementById("btn-open-ref"),
+  btnOpenDict: document.getElementById("btn-open-dict"),
   btnToggleScratchpad: document.getElementById("btn-toggle-scratchpad"),
   btnOpenErrorLog: document.getElementById("btn-open-error-log"),
   badgeErrorCount: document.getElementById("badge-error-count"),
@@ -325,7 +325,7 @@ const DOM = {
   btnToggleZen: document.getElementById("btn-toggle-zen"),
   zenFloatingPill: document.getElementById("zen-floating-pill"),
   zenTimerDisplay: document.getElementById("zen-timer-display"),
-  zenBtnCalc: document.getElementById("zen-btn-calc"),
+  zenBtnDict: document.getElementById("zen-btn-dict"),
   btnExitZen: document.getElementById("btn-exit-zen"),
   tabletPaneToggle: document.getElementById("tablet-pane-toggle"),
   btnTabPanePdf: document.getElementById("btn-tab-pane-pdf"),
@@ -430,12 +430,36 @@ const DOM = {
   navModalModuleTitle: document.getElementById("nav-modal-module-title"),
   navTilesGrid: document.getElementById("nav-tiles-grid"),
 
-  // Modals
-  modalCalculator: document.getElementById("modal-calculator"),
-  calcModalHeader: document.getElementById("calc-modal-header"),
-  btnCloseCalculator: document.getElementById("btn-close-calculator"),
-  modalReference: document.getElementById("modal-reference"),
-  btnCloseReference: document.getElementById("btn-close-reference"),
+  // Modals & Cambridge Dictionary
+  modalDictionary: document.getElementById("modal-dictionary"),
+  dictModalHeader: document.getElementById("dict-modal-header"),
+  btnCloseDictionary: document.getElementById("btn-close-dictionary"),
+  dictSearchInput: document.getElementById("dict-search-input"),
+  dictBtnSearch: document.getElementById("dict-btn-search"),
+  dictBtnClear: document.getElementById("dict-btn-clear"),
+  dictBtnCambridgeDirect: document.getElementById("dict-btn-cambridge-direct"),
+  dictChipsContainer: document.getElementById("dict-chips-container"),
+  dictContentArea: document.getElementById("dict-content-area"),
+  dictWelcomeState: document.getElementById("dict-welcome-state"),
+  dictResultContainer: document.getElementById("dict-result-container"),
+  dictLoadingState: document.getElementById("dict-loading-state"),
+  dictErrorState: document.getElementById("dict-error-state"),
+  dictCambridgeFallbackLink: document.getElementById("dict-cambridge-fallback-link"),
+  btnQDictionary: document.getElementById("btn-q-dictionary"),
+  dictNoteBox: document.getElementById("dict-note-box"),
+  dictInputNoteWord: document.getElementById("dict-input-note-word"),
+  dictInputNotePos: document.getElementById("dict-input-note-pos"),
+  dictInputNoteMeaning: document.getElementById("dict-input-note-meaning"),
+  btnSaveVocabNote: document.getElementById("btn-save-vocab-note"),
+  dictNoteToast: document.getElementById("dict-note-toast"),
+  btnToggleSavedNotes: document.getElementById("btn-toggle-saved-notes"),
+  dictSavedNotesDrawer: document.getElementById("dict-saved-notes-drawer"),
+  dictSavedNotesList: document.getElementById("dict-saved-notes-list"),
+  dictSavedCount: document.getElementById("dict-saved-count"),
+  dictDrawerCount: document.getElementById("dict-drawer-count"),
+  welcomeSavedCount: document.getElementById("welcome-saved-count"),
+  btnWelcomeOpenNotes: document.getElementById("btn-welcome-open-notes"),
+  btnExportVocabNotes: document.getElementById("btn-export-vocab-notes"),
   modalAceSATVocab: document.getElementById("modal-acesat-vocab"),
   btnCloseAceSATVocab: document.getElementById("btn-close-acesat-vocab"),
 
@@ -927,7 +951,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadLocalState();
   loadFeedbacksList();
   initSplitResizer();
-  initDraggableDesmos();
+  initDraggableDictionary();
   initScratchpad();
   AudioController.init();
   initTabletSupport();
@@ -1290,8 +1314,6 @@ function shouldTimerRun() {
   if (DOM.modalMandatoryReflection && !DOM.modalMandatoryReflection.classList.contains("hidden")) return false;
   if (DOM.modalErrorLog && !DOM.modalErrorLog.classList.contains("hidden")) return false;
   if (DOM.navigatorOverlay && !DOM.navigatorOverlay.classList.contains("hidden")) return false;
-  if (DOM.modalCalculator && !DOM.modalCalculator.classList.contains("hidden")) return false;
-  if (DOM.modalReference && !DOM.modalReference.classList.contains("hidden")) return false;
   if (DOM.modalStrategies && !DOM.modalStrategies.classList.contains("hidden")) return false;
   if (DOM.modalFinishTest && !DOM.modalFinishTest.classList.contains("hidden")) return false;
   if (DOM.modalSubmitSuccess && !DOM.modalSubmitSuccess.classList.contains("hidden")) return false;
@@ -4207,15 +4229,13 @@ function initZenMode() {
   if (DOM.btnExitZen) {
     DOM.btnExitZen.addEventListener("click", () => toggleZenMode(false));
   }
-  if (DOM.zenBtnCalc && DOM.btnOpenCalc) {
-    DOM.zenBtnCalc.addEventListener("click", () => DOM.btnOpenCalc.click());
-  }
 }
 
-// ================= DRAGGABLE DESMOS CALCULATOR =================
-function initDraggableDesmos() {
-  const modal = DOM.modalCalculator;
-  const header = DOM.calcModalHeader || document.getElementById("calc-modal-header");
+// ================= DRAGGABLE CAMBRIDGE DICTIONARY & VOCAB NOTEBOOK =================
+/** Initialize draggable/resizable Cambridge Dictionary floating window and quick word chips. */
+function initDraggableDictionary() {
+  const modal = DOM.modalDictionary;
+  const header = DOM.dictModalHeader || document.getElementById("dict-modal-header");
   if (!modal || !header) return;
 
   let isDragging = false;
@@ -4223,27 +4243,19 @@ function initDraggableDesmos() {
   let startY = 0;
   let initialLeft = 0;
   let initialTop = 0;
-  const iframe = modal.querySelector("iframe");
 
-  // Keep modal elevated above other floating elements when clicked
   modal.addEventListener("mousedown", () => {
-    modal.style.zIndex = "1000";
+    modal.style.zIndex = "1002";
   });
 
   function onPointerDown(e) {
-    // Ignore clicks on close button or interactive elements
-    if (e.target.closest("#btn-close-calculator") || e.target.closest("button") || e.target.closest("a")) {
+    if (e.target.closest("#btn-close-dictionary") || e.target.closest("button") || e.target.closest("a") || e.target.closest("input")) {
       return;
     }
 
     isDragging = true;
     modal.classList.add("is-dragging");
-    modal.style.zIndex = "1000";
-
-    // Disable iframe pointer events during drag so mousemove events are not swallowed
-    if (iframe) {
-      iframe.style.pointerEvents = "none";
-    }
+    modal.style.zIndex = "1002";
 
     const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
     const clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
@@ -4255,7 +4267,6 @@ function initDraggableDesmos() {
     initialLeft = rect.left;
     initialTop = rect.top;
 
-    // Convert fixed right-anchored positioning to explicit top/left coordinates
     modal.style.right = "auto";
     modal.style.bottom = "auto";
     modal.style.left = `${initialLeft}px`;
@@ -4273,33 +4284,21 @@ function initDraggableDesmos() {
 
   function onPointerMove(e) {
     if (!isDragging) return;
-
-    if (e.cancelable) {
-      e.preventDefault();
-    }
+    if (e.cancelable) e.preventDefault();
 
     const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
     const clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
 
-    const deltaX = clientX - startX;
-    const deltaY = clientY - startY;
+    let newLeft = initialLeft + (clientX - startX);
+    let newTop = initialTop + (clientY - startY);
 
-    let newLeft = initialLeft + deltaX;
-    let newTop = initialTop + deltaY;
-
-    // Viewport constraints: allow flexible movement anywhere on screen,
-    // while keeping at least 80px of width and the 44px header visible
     const modalWidth = modal.offsetWidth;
-    const winWidth = window.innerWidth;
-    const winHeight = window.innerHeight;
-
     const minLeft = -(modalWidth - 80);
-    const maxLeft = winWidth - 80;
-    const minTop = 0;
-    const maxTop = winHeight - 44;
+    const maxLeft = window.innerWidth - 80;
+    const maxTop = window.innerHeight - 44;
 
     newLeft = Math.max(minLeft, Math.min(newLeft, maxLeft));
-    newTop = Math.max(minTop, Math.min(newTop, maxTop));
+    newTop = Math.max(0, Math.min(newTop, maxTop));
 
     modal.style.left = `${newLeft}px`;
     modal.style.top = `${newTop}px`;
@@ -4309,10 +4308,6 @@ function initDraggableDesmos() {
     if (!isDragging) return;
     isDragging = false;
     modal.classList.remove("is-dragging");
-
-    if (iframe) {
-      iframe.style.pointerEvents = "auto";
-    }
 
     document.removeEventListener("mousemove", onPointerMove);
     document.removeEventListener("mouseup", onPointerUp);
@@ -4324,13 +4319,508 @@ function initDraggableDesmos() {
   header.addEventListener("mousedown", onPointerDown);
   header.addEventListener("touchstart", onPointerDown, { passive: false });
 
-  // Double click header to reset back to default top-right position
   header.addEventListener("dblclick", (e) => {
     if (e.target.closest("button")) return;
-    modal.style.left = "auto";
-    modal.style.top = "80px";
-    modal.style.right = "40px";
+    const modalWidth = modal.offsetWidth || 860;
+    modal.style.left = `${Math.max(16, Math.round((window.innerWidth - modalWidth) / 2))}px`;
+    modal.style.top = "76px";
+    modal.style.right = "auto";
   });
+
+  updateVocabNotesBadge();
+  randomizeDictionaryChips();
+}
+
+/** Return flat list of unique lowercase headwords from ACESAT_VOCAB_DATA. */
+function getAllAceSATVocabularyWords() {
+  const seen = new Set();
+  if (window.ACESAT_VOCAB_DATA && Array.isArray(window.ACESAT_VOCAB_DATA)) {
+    for (const dict of window.ACESAT_VOCAB_DATA) {
+      for (const key of Object.keys(dict)) {
+        const clean = key.trim().toLowerCase();
+        if (clean) seen.add(clean);
+      }
+    }
+  }
+  return Array.from(seen);
+}
+
+/** Find a curated C1-C2 definition from window.ACESAT_VOCAB_DATA if available. */
+function findAceSATMeaning(word) {
+  const clean = (word || "").trim().toLowerCase();
+  if (!clean || !window.ACESAT_VOCAB_DATA || !Array.isArray(window.ACESAT_VOCAB_DATA)) return "";
+  for (const dict of window.ACESAT_VOCAB_DATA) {
+    for (const [k, v] of Object.entries(dict)) {
+      if (k.trim().toLowerCase() === clean) return String(v || "").trim();
+    }
+  }
+  return "";
+}
+
+/** Render 14 quick C1-C2 word chips inside the Cambridge Dictionary header. */
+function randomizeDictionaryChips(activeWord = "") {
+  if (!DOM.dictChipsContainer) return;
+  let allWords = getAllAceSATVocabularyWords();
+  if (allWords.length === 0) {
+    allWords = [
+      "ubiquitous", "mitigate", "substantiate", "ephemeral", "ambiguous",
+      "scrutinize", "pragmatic", "tenuous", "inadvertently", "alleviate",
+      "resilient", "corroborate", "exacerbate", "candid"
+    ];
+  }
+
+  const chosen = [...allWords].sort(() => Math.random() - 0.5).slice(0, 10);
+  const cleanActive = (activeWord || "").trim().toLowerCase();
+  if (cleanActive && !chosen.includes(cleanActive)) {
+    chosen.unshift(cleanActive);
+    if (chosen.length > 10) chosen.pop();
+  }
+
+  DOM.dictChipsContainer.innerHTML = `
+    <span class="dict-chips-label">🎯 Từ C1-C2 hay gặp:</span>
+    ${chosen.map(w => `
+      <button type="button" class="dict-chip ${w === cleanActive ? "active" : ""}" data-word="${escapeHtml(w)}">
+        ${escapeHtml(w)}
+      </button>
+    `).join("")}
+  `;
+}
+
+/** Open the Cambridge Dictionary modal, optionally looking up a supplied word. */
+function openDictionary(word) {
+  if (!DOM.modalDictionary) return;
+  DOM.modalDictionary.classList.remove("hidden");
+  DOM.modalDictionary.style.zIndex = "1002";
+
+  const rect = DOM.modalDictionary.getBoundingClientRect();
+  if (rect.right < 80 || rect.left > window.innerWidth - 80 || rect.top > window.innerHeight - 44) {
+    const modalWidth = DOM.modalDictionary.offsetWidth || 860;
+    DOM.modalDictionary.style.left = `${Math.max(16, Math.round((window.innerWidth - modalWidth) / 2))}px`;
+    DOM.modalDictionary.style.top = "76px";
+    DOM.modalDictionary.style.right = "auto";
+  }
+
+  randomizeDictionaryChips(word);
+  updateVocabNotesBadge();
+
+  if (word && typeof word === "string" && word.trim()) {
+    if (DOM.dictSearchInput) DOM.dictSearchInput.value = word.trim();
+    searchDictionary(word.trim());
+  } else if (DOM.dictSearchInput) {
+    DOM.dictSearchInput.focus();
+  }
+}
+
+/** Close the Cambridge Dictionary modal. */
+function closeDictionary() {
+  if (DOM.modalDictionary) {
+    DOM.modalDictionary.classList.add("hidden");
+  }
+}
+
+/** Toggle the Cambridge Dictionary modal open/closed (or look up a word if provided). */
+function toggleDictionary(word) {
+  if (!DOM.modalDictionary) return;
+  if (DOM.modalDictionary.classList.contains("hidden") || (word && typeof word === "string" && word.trim())) {
+    openDictionary(word);
+  } else {
+    closeDictionary();
+  }
+}
+
+/** Fetch word entry from Free Dictionary API with Cambridge fallback & local C1-C2 enrichment. */
+async function searchDictionary(rawWord) {
+  const word = String(rawWord || "").trim().toLowerCase();
+  if (!word) {
+    if (DOM.dictWelcomeState) DOM.dictWelcomeState.classList.remove("hidden");
+    if (DOM.dictResultContainer) DOM.dictResultContainer.classList.add("hidden");
+    if (DOM.dictLoadingState) DOM.dictLoadingState.classList.add("hidden");
+    if (DOM.dictErrorState) DOM.dictErrorState.classList.add("hidden");
+    if (DOM.dictNoteBox) DOM.dictNoteBox.classList.remove("hidden");
+    return;
+  }
+
+  if (DOM.dictSearchInput) {
+    DOM.dictSearchInput.value = word;
+    if (DOM.dictBtnClear) DOM.dictBtnClear.classList.remove("hidden");
+  }
+
+  const cambridgeSearchUrl = `https://dictionary.cambridge.org/search/english/direct/?q=${encodeURIComponent(word)}`;
+  if (DOM.dictBtnCambridgeDirect) {
+    DOM.dictBtnCambridgeDirect.href = cambridgeSearchUrl;
+  }
+  if (DOM.dictCambridgeFallbackLink) {
+    DOM.dictCambridgeFallbackLink.href = cambridgeSearchUrl;
+    DOM.dictCambridgeFallbackLink.textContent = `Mở "${word}" trên Cambridge Dictionary ↗`;
+  }
+
+  if (DOM.dictChipsContainer) {
+    DOM.dictChipsContainer.querySelectorAll(".dict-chip").forEach(chip => {
+      chip.classList.toggle("active", chip.getAttribute("data-word") === word);
+    });
+  }
+
+  if (DOM.dictWelcomeState) DOM.dictWelcomeState.classList.add("hidden");
+  if (DOM.dictResultContainer) DOM.dictResultContainer.classList.add("hidden");
+  if (DOM.dictErrorState) DOM.dictErrorState.classList.add("hidden");
+  if (DOM.dictLoadingState) DOM.dictLoadingState.classList.remove("hidden");
+
+  const localC1C2 = findAceSATMeaning(word);
+
+  try {
+    const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+    if (!res.ok) throw new Error(`Word not found (${res.status})`);
+    const data = await res.json();
+    if (!Array.isArray(data) || data.length === 0) throw new Error("Empty response");
+
+    renderDictionaryResult(data[0], word, localC1C2);
+    if (DOM.dictLoadingState) DOM.dictLoadingState.classList.add("hidden");
+    if (DOM.dictResultContainer) DOM.dictResultContainer.classList.remove("hidden");
+  } catch (err) {
+    if (DOM.dictLoadingState) DOM.dictLoadingState.classList.add("hidden");
+    if (localC1C2) {
+      // Fallback to curated local C1-C2 entry when offline or word omitted by remote API
+      renderDictionaryResult({
+        word: word,
+        phonetic: "",
+        phonetics: [],
+        meanings: [{
+          partOfSpeech: "academic lexicon",
+          definitions: [{ definition: localC1C2 }]
+        }]
+      }, word, localC1C2);
+      if (DOM.dictResultContainer) DOM.dictResultContainer.classList.remove("hidden");
+      return;
+    }
+
+    if (DOM.dictErrorState) {
+      const errTitle = document.getElementById("dict-error-title");
+      const errDesc = document.getElementById("dict-error-desc");
+      if (errTitle) errTitle.textContent = `Chưa có dữ liệu API cho "${word}"`;
+      if (errDesc) errDesc.textContent = "Em hãy bấm nút bên dưới để tra cứu trực tiếp trên Cambridge Dictionary chính thức.";
+      DOM.dictErrorState.classList.remove("hidden");
+    }
+    showVocabNoteBox(word, "");
+  }
+}
+
+/** Render formatted Cambridge-style dictionary card with UK/US audio, TTS fallback, and synonyms. */
+function renderDictionaryResult(entry, word, localC1C2 = "") {
+  if (!DOM.dictResultContainer) return;
+  const wordTitle = entry.word || word;
+  const phoneticText = entry.phonetic || (entry.phonetics && entry.phonetics.find(p => p.text)?.text) || "";
+
+  const audioList = [];
+  if (Array.isArray(entry.phonetics)) {
+    entry.phonetics.forEach(p => {
+      if (p.audio && typeof p.audio === "string" && p.audio.trim().length > 0) {
+        const isUk = /uk/i.test(p.audio) || /uk/i.test(p.text || "");
+        const isUs = /us/i.test(p.audio) || /us/i.test(p.text || "");
+        const label = isUk ? "🔊 UK" : (isUs ? "🔊 US" : "🔊 Audio");
+        if (!audioList.some(a => a.audio === p.audio)) {
+          audioList.push({ label, audio: p.audio });
+        }
+      }
+    });
+  }
+
+  const cambridgeWordUrl = `https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(wordTitle.toLowerCase())}`;
+
+  let html = `
+    <div class="dict-word-header">
+      <div class="dict-word-title-wrap">
+        <h3>${escapeHtml(wordTitle)}</h3>
+        <div class="dict-phonetics-row">
+          ${phoneticText ? `<span class="dict-phonetic-pill">${escapeHtml(phoneticText)}</span>` : ""}
+          ${audioList.map(a => `
+            <button type="button" class="dict-audio-btn" data-audio-url="${escapeHtml(a.audio)}" data-tts-word="${escapeHtml(wordTitle)}" title="Nghe phát âm chuẩn">
+              ${escapeHtml(a.label)}
+            </button>
+          `).join("")}
+          ${audioList.length === 0 ? `
+            <button type="button" class="dict-audio-btn" data-tts-word="${escapeHtml(wordTitle)}" title="Đọc phát âm tiếng Anh">
+              🔊 Đọc từ
+            </button>
+          ` : ""}
+        </div>
+      </div>
+      <a href="${escapeHtml(cambridgeWordUrl)}" target="_blank" rel="noopener noreferrer" class="dict-cambridge-badge-link" title="Xem mục từ gốc trên Cambridge Dictionary">
+        <span>Cambridge ↗</span>
+      </a>
+    </div>
+  `;
+
+  if (localC1C2) {
+    html += `
+      <div class="dict-c1c2-callout">
+        <strong>✨ Kho 1,000 Từ C1–C2 HSG:</strong> ${escapeHtml(localC1C2)}
+      </div>
+    `;
+  }
+
+  if (Array.isArray(entry.meanings)) {
+    entry.meanings.forEach(m => {
+      const pos = m.partOfSpeech || "general";
+      html += `
+        <div class="dict-meaning-block">
+          <div class="dict-pos-header">
+            <span class="dict-pos-badge">${escapeHtml(pos)}</span>
+          </div>
+          <div class="dict-defs-list">
+      `;
+
+      if (Array.isArray(m.definitions)) {
+        m.definitions.slice(0, 5).forEach((def, dIdx) => {
+          html += `
+            <div class="dict-def-item">
+              <div class="dict-def-text">
+                <span class="dict-def-num">${dIdx + 1}.</span>
+                ${escapeHtml(def.definition || "")}
+              </div>
+              ${def.example ? `<div class="dict-example">"${escapeHtml(def.example)}"</div>` : ""}
+              ${Array.isArray(def.synonyms) && def.synonyms.length > 0 ? `
+                <div class="dict-synonyms-wrap">
+                  <span class="dict-syn-label">Đồng nghĩa:</span>
+                  ${def.synonyms.slice(0, 5).map(s => `<button type="button" class="dict-syn-pill" data-word="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join(" ")}
+                </div>
+              ` : ""}
+            </div>
+          `;
+        });
+      }
+
+      html += `
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  DOM.dictResultContainer.innerHTML = html;
+
+  const firstPos = (entry.meanings && entry.meanings[0] && entry.meanings[0].partOfSpeech) || "";
+  const posPhonetic = [firstPos, phoneticText].filter(Boolean).join(" • ");
+  showVocabNoteBox(wordTitle, posPhonetic, localC1C2);
+}
+
+// ================= CAMBRIDGE VOCABULARY NOTE-TAKING SYSTEM =================
+const VOCAB_NOTES_STORAGE_KEY = "hsg_student_vocab_notes_v1";
+
+function getSavedVocabNotes() {
+  try {
+    const raw = localStorage.getItem(VOCAB_NOTES_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    console.warn("Error reading saved vocab notes:", e);
+    return [];
+  }
+}
+
+function saveVocabNotesList(list) {
+  try {
+    localStorage.setItem(VOCAB_NOTES_STORAGE_KEY, JSON.stringify(list));
+  } catch (e) {
+    console.warn("Error saving vocab notes:", e);
+  }
+  updateVocabNotesBadge();
+}
+
+function updateVocabNotesBadge() {
+  const count = getSavedVocabNotes().length;
+  if (DOM.dictSavedCount) DOM.dictSavedCount.textContent = count;
+  if (DOM.dictDrawerCount) DOM.dictDrawerCount.textContent = count;
+  if (DOM.welcomeSavedCount) DOM.welcomeSavedCount.textContent = count;
+}
+
+function renderSavedVocabNotesList() {
+  if (!DOM.dictSavedNotesList) return;
+  const notes = getSavedVocabNotes();
+  if (notes.length === 0) {
+    DOM.dictSavedNotesList.innerHTML = `<div class="dict-saved-empty">Chưa có từ mới nào được lưu. Em hãy tra từ và nhấn <strong>"💾 Lưu Vào Sổ Từ Mới"</strong> để tích lũy từ vựng C1-C2 nhé!</div>`;
+    return;
+  }
+
+  DOM.dictSavedNotesList.innerHTML = notes.map((item, index) => `
+    <div class="dict-saved-item" data-id="${escapeHtml(item.id || String(index))}">
+      <div class="dict-saved-item-header">
+        <button type="button" class="dict-saved-word-link" data-word="${escapeHtml(item.word)}" title="Tra cứu lại từ này">
+          ${escapeHtml(item.word)}
+        </button>
+        ${item.pos ? `<span class="dict-saved-pos-badge">${escapeHtml(item.pos)}</span>` : ""}
+      </div>
+      <div class="dict-saved-meaning-text">${escapeHtml(item.meaning)}</div>
+      <div class="dict-saved-meta">
+        <span>🕒 ${escapeHtml(item.createdAt || "")}</span>
+        <button type="button" class="btn-del-saved-vocab" data-id="${escapeHtml(item.id || String(index))}" title="Xóa từ này khỏi sổ">🗑️ Xóa</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function showVocabNoteBox(word, pos, defaultMeaning = "") {
+  if (!DOM.dictNoteBox) return;
+  DOM.dictNoteBox.classList.remove("hidden");
+
+  const cleanWord = (word || "").trim();
+  if (DOM.dictInputNoteWord) DOM.dictInputNoteWord.value = cleanWord;
+  if (DOM.dictInputNotePos) DOM.dictInputNotePos.value = (pos || "").trim();
+
+  const existing = getSavedVocabNotes().find(n => (n.word || "").toLowerCase() === cleanWord.toLowerCase());
+  if (DOM.dictInputNoteMeaning) {
+    DOM.dictInputNoteMeaning.value = existing ? existing.meaning : (defaultMeaning || "");
+  }
+  if (DOM.dictNoteToast) DOM.dictNoteToast.classList.add("hidden");
+  updateVocabNotesBadge();
+}
+
+/** Sync a dictionary vocab entry into App.studentState.vocab_notes for the active exam notebook & flashcards. */
+function syncDictionaryNoteToExamNotebook(word, posStr, meaning) {
+  if (!App || !App.studentState) return;
+  if (!Array.isArray(App.studentState.vocab_notes)) App.studentState.vocab_notes = [];
+
+  const parts = (posStr || "").split("•").map(s => s.trim());
+  const rawPos = (parts[0] || "").toLowerCase();
+  const ipa = parts[1] || "";
+  const validTypes = ["noun", "verb", "adjective", "adverb", "idiom", "phrasal", "collocation"];
+  const type = validTypes.includes(rawPos) ? rawPos : "other";
+  const curQ = App.currentQuestion;
+  const idx = App.studentState.vocab_notes.findIndex(v => (v.word || "").toLowerCase() === word.toLowerCase());
+
+  if (idx >= 0) {
+    App.studentState.vocab_notes[idx].meaning = meaning;
+    if (ipa) App.studentState.vocab_notes[idx].ipa = ipa;
+    if (type !== "other") App.studentState.vocab_notes[idx].type = type;
+  } else {
+    App.studentState.vocab_notes.unshift({
+      id: "voc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      word: word,
+      type: type,
+      meaning: meaning,
+      ipa: ipa,
+      collocations: "",
+      example: curQ ? (curQ.prompt || curQ.passage || "").slice(0, 180) : "",
+      question_id: curQ ? curQ.id : null,
+      q_label: curQ ? (curQ.q_label || `Câu ${curQ.id}`) : "",
+      module: curQ ? curQ.module_code : "",
+      status: "learning",
+      created_at: new Date().toISOString()
+    });
+  }
+
+  saveLocalState();
+  renderVocabNotes();
+}
+
+function saveCurrentVocabNote() {
+  const word = DOM.dictInputNoteWord ? DOM.dictInputNoteWord.value.trim() : "";
+  const pos = DOM.dictInputNotePos ? DOM.dictInputNotePos.value.trim() : "";
+  const meaning = DOM.dictInputNoteMeaning ? DOM.dictInputNoteMeaning.value.trim() : "";
+
+  if (!word) {
+    alert("Vui lòng nhập từ vựng (Word)!");
+    if (DOM.dictInputNoteWord) DOM.dictInputNoteWord.focus();
+    return;
+  }
+  if (!meaning) {
+    alert("Vui lòng ghi chú nghĩa tiếng Việt hoặc ngữ cảnh của từ!");
+    if (DOM.dictInputNoteMeaning) DOM.dictInputNoteMeaning.focus();
+    return;
+  }
+
+  const notes = getSavedVocabNotes();
+  const existingIndex = notes.findIndex(n => (n.word || "").toLowerCase() === word.toLowerCase());
+  const nowStr = new Date().toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
+
+  if (existingIndex >= 0) {
+    notes[existingIndex].pos = pos || notes[existingIndex].pos;
+    notes[existingIndex].meaning = meaning;
+    notes[existingIndex].updatedAt = nowStr;
+  } else {
+    notes.unshift({
+      id: "vocab_" + Date.now(),
+      word: word,
+      pos: pos,
+      meaning: meaning,
+      createdAt: nowStr
+    });
+  }
+
+  saveVocabNotesList(notes);
+  renderSavedVocabNotesList();
+  syncDictionaryNoteToExamNotebook(word, pos, meaning);
+
+  if (DOM.dictNoteToast) {
+    DOM.dictNoteToast.classList.remove("hidden");
+    setTimeout(() => {
+      if (DOM.dictNoteToast) DOM.dictNoteToast.classList.add("hidden");
+    }, 3000);
+  }
+}
+
+function deleteVocabNote(id) {
+  const notes = getSavedVocabNotes().filter((item, idx) => item.id !== id && String(idx) !== id);
+  saveVocabNotesList(notes);
+  renderSavedVocabNotesList();
+}
+
+function toggleSavedNotesDrawer(forceState) {
+  if (!DOM.dictSavedNotesDrawer) return;
+  const isHidden = DOM.dictSavedNotesDrawer.classList.contains("hidden");
+  const nextHidden = typeof forceState === "boolean" ? !forceState : !isHidden;
+  DOM.dictSavedNotesDrawer.classList.toggle("hidden", nextHidden);
+  if (!nextHidden) {
+    renderSavedVocabNotesList();
+    DOM.dictSavedNotesDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+function exportSavedVocabNotesExcel() {
+  const notes = getSavedVocabNotes();
+  if (notes.length === 0) {
+    alert("Chưa có từ mới nào để xuất file!");
+    return;
+  }
+
+  const rows = notes.map((item, idx) => ({
+    "STT": idx + 1,
+    "Từ Vựng (Word)": item.word,
+    "Từ Loại & Phiên Âm": item.pos || "",
+    "Nghĩa & Ngữ Cảnh HSG": item.meaning,
+    "Thời Gian Lưu": item.createdAt || ""
+  }));
+
+  try {
+    if (typeof XLSX !== "undefined") {
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "So_Tay_Tu_Moi_HSG");
+      XLSX.writeFile(wb, `So_Tay_Tu_Moi_HSG_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    } else {
+      const headers = ["STT", "Tu Vung", "Tu Loai & Phien Am", "Nghia & Ngu Canh", "Thoi Gian Luu"];
+      const csvContent = "\uFEFF" + [
+        headers.join(","),
+        ...rows.map(r => [
+          r["STT"],
+          `"${(r["Từ Vựng (Word)"] || "").replace(/"/g, '""')}"`,
+          `"${(r["Từ Loại & Phiên Âm"] || "").replace(/"/g, '""')}"`,
+          `"${(r["Nghĩa & Ngữ Cảnh HSG"] || "").replace(/"/g, '""')}"`,
+          `"${(r["Thời Gian Lưu"] || "").replace(/"/g, '""')}"`
+        ].join(","))
+      ].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `So_Tay_Tu_Moi_HSG_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  } catch (err) {
+    console.error("Export vocab notes error:", err);
+    alert("Có lỗi khi xuất file từ vựng!");
+  }
 }
 
 // ================= SMART FEEDBACK & GITHUB LOG SYSTEM =================
@@ -4783,34 +5273,138 @@ function setupEventListeners() {
     }
   });
 
-  // Modals
-  DOM.btnOpenCalc.addEventListener("click", () => {
-    const isHidden = DOM.modalCalculator.classList.contains("hidden");
-    DOM.modalCalculator.classList.toggle("hidden");
-    if (isHidden) {
-      DOM.modalCalculator.style.zIndex = "1000";
-      // Ensure calculator is positioned nicely within viewport
-      const rect = DOM.modalCalculator.getBoundingClientRect();
-      if (rect.right < 80 || rect.left > window.innerWidth - 80 || rect.top > window.innerHeight - 44) {
-        DOM.modalCalculator.style.left = "auto";
-        DOM.modalCalculator.style.top = "80px";
-        DOM.modalCalculator.style.right = "40px";
+  // Cambridge Dictionary Modal & Notes Event Listeners
+  if (DOM.btnHomeOpenDict) {
+    DOM.btnHomeOpenDict.addEventListener("click", () => toggleDictionary());
+  }
+  if (DOM.btnOpenDict) {
+    DOM.btnOpenDict.addEventListener("click", () => toggleDictionary());
+  }
+  if (DOM.zenBtnDict) {
+    DOM.zenBtnDict.addEventListener("click", () => toggleDictionary());
+  }
+  if (DOM.btnQDictionary) {
+    DOM.btnQDictionary.addEventListener("click", () => {
+      let sel = "";
+      try {
+        sel = window.getSelection().toString().trim();
+      } catch (e) {}
+      const word = (/^[a-zA-Z-]{2,35}$/.test(sel)) ? sel : "";
+      openDictionary(word);
+    });
+  }
+  if (DOM.btnCloseDictionary) {
+    DOM.btnCloseDictionary.addEventListener("click", () => closeDictionary());
+  }
+  if (DOM.dictBtnSearch && DOM.dictSearchInput) {
+    DOM.dictBtnSearch.addEventListener("click", () => searchDictionary(DOM.dictSearchInput.value));
+    DOM.dictSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        searchDictionary(DOM.dictSearchInput.value);
+      }
+    });
+    DOM.dictSearchInput.addEventListener("input", () => {
+      if (DOM.dictBtnClear) {
+        DOM.dictBtnClear.classList.toggle("hidden", !DOM.dictSearchInput.value.trim());
+      }
+    });
+  }
+  if (DOM.dictBtnClear && DOM.dictSearchInput) {
+    DOM.dictBtnClear.addEventListener("click", () => {
+      DOM.dictSearchInput.value = "";
+      DOM.dictBtnClear.classList.add("hidden");
+      DOM.dictSearchInput.focus();
+      searchDictionary("");
+    });
+  }
+  if (DOM.dictChipsContainer) {
+    DOM.dictChipsContainer.addEventListener("click", (e) => {
+      const chip = e.target.closest(".dict-chip");
+      if (!chip) return;
+      const w = chip.getAttribute("data-word");
+      if (w) searchDictionary(w);
+    });
+  }
+  if (DOM.dictResultContainer) {
+    DOM.dictResultContainer.addEventListener("click", (e) => {
+      const audioBtn = e.target.closest(".dict-audio-btn");
+      if (audioBtn) {
+        const url = audioBtn.getAttribute("data-audio-url");
+        const ttsWord = audioBtn.getAttribute("data-tts-word");
+        if (url) {
+          try {
+            const audio = new Audio(url);
+            audio.play().catch(() => {
+              if (ttsWord) speakWord(ttsWord);
+            });
+          } catch (err) {
+            if (ttsWord) speakWord(ttsWord);
+          }
+        } else if (ttsWord) {
+          speakWord(ttsWord);
+        }
+        return;
+      }
+      const synBtn = e.target.closest(".dict-syn-pill");
+      if (synBtn) {
+        const synWord = synBtn.getAttribute("data-word");
+        if (synWord) searchDictionary(synWord);
+      }
+    });
+  }
+  if (DOM.btnSaveVocabNote) {
+    DOM.btnSaveVocabNote.addEventListener("click", saveCurrentVocabNote);
+  }
+  if (DOM.dictInputNoteMeaning) {
+    DOM.dictInputNoteMeaning.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        saveCurrentVocabNote();
+      }
+    });
+  }
+  if (DOM.btnToggleSavedNotes) {
+    DOM.btnToggleSavedNotes.addEventListener("click", () => toggleSavedNotesDrawer());
+  }
+  if (DOM.btnWelcomeOpenNotes) {
+    DOM.btnWelcomeOpenNotes.addEventListener("click", () => toggleSavedNotesDrawer(true));
+  }
+  if (DOM.btnCloseSavedDrawer) {
+    DOM.btnCloseSavedDrawer.addEventListener("click", () => toggleSavedNotesDrawer(false));
+  }
+  if (DOM.btnExportVocabNotes) {
+    DOM.btnExportVocabNotes.addEventListener("click", exportSavedVocabNotesExcel);
+  }
+  if (DOM.dictSavedNotesList) {
+    DOM.dictSavedNotesList.addEventListener("click", (e) => {
+      const wordBtn = e.target.closest(".dict-saved-word-link");
+      if (wordBtn) {
+        const w = wordBtn.getAttribute("data-word");
+        if (w) searchDictionary(w);
+        return;
+      }
+      const delBtn = e.target.closest(".btn-del-saved-vocab");
+      if (delBtn) {
+        const id = delBtn.getAttribute("data-id");
+        if (id && confirm("Bạn có chắc muốn xóa từ này khỏi sổ từ mới?")) {
+          deleteVocabNote(id);
+        }
+      }
+    });
+  }
+
+  // Quick Double-Click to Look Up Word in Question Passage/Options/Transcript
+  document.addEventListener("dblclick", (e) => {
+    if (e.target.closest("input, textarea, select, button, a, #modal-dictionary")) return;
+    const selection = window.getSelection();
+    if (!selection) return;
+    const selectedText = selection.toString().trim();
+    if (/^[a-zA-Z]{2,35}$/.test(selectedText)) {
+      if (e.target.closest("#pane-content, .pane-content, .question-main-scroll, .excerpt-body, .mcq-prompt-box, .options-container, .audioscript-body, .hints-accordion, .gridin-box")) {
+        openDictionary(selectedText);
       }
     }
-    syncTimerState();
-  });
-  DOM.btnCloseCalculator.addEventListener("click", () => {
-    DOM.modalCalculator.classList.add("hidden");
-    syncTimerState();
-  });
-
-  DOM.btnOpenRef.addEventListener("click", () => {
-    pauseTimer();
-    DOM.modalReference.classList.remove("hidden");
-  });
-  DOM.btnCloseReference.addEventListener("click", () => {
-    DOM.modalReference.classList.add("hidden");
-    syncTimerState();
   });
 
   // Open Smart Notebook (Default to Vocab Tab)
@@ -5367,6 +5961,12 @@ function setupEventListeners() {
       return;
     }
 
+    if (e.key === "Escape" && DOM.modalDictionary && !DOM.modalDictionary.classList.contains("hidden")) {
+      closeDictionary();
+      e.preventDefault();
+      return;
+    }
+
     if (DOM.modalErrorLog && !DOM.modalErrorLog.classList.contains("hidden")) {
       if (e.key === "Escape") {
         DOM.btnCloseErrorLog.click();
@@ -5381,6 +5981,13 @@ function setupEventListeners() {
     if (key === "Z" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       if (document.body.classList.contains("in-practice")) {
         toggleZenMode();
+        e.preventDefault();
+        return;
+      }
+    }
+    if (key === "D" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (document.body.classList.contains("in-practice") || (DOM.modalDictionary && !DOM.modalDictionary.classList.contains("hidden"))) {
+        toggleDictionary();
         e.preventDefault();
         return;
       }
