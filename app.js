@@ -10,11 +10,33 @@ const LEGACY_STORAGE_KEY = "hsg_24hanoi_student_state_v1";
 
 const TESTS_MANIFEST_DEFAULT = [
   {
+    id: "26-phutho",
+    code: "26phutho",
+    title: "Kỳ thi Chọn Học sinh Giỏi Lớp 9 THCS Cấp Tỉnh Phú Thọ (Năm học 2025 - 2026)",
+    short_title: "Phú Thọ 2026 (HSG 9)",
+    badge: "Mới nhất",
+    date: "2025 - 2026",
+    dataFile: "data/26phutho.json",
+    pdfDriveId: "1042QEU0nH1-V7AHOKWzktM5-Ip7pgGwV",
+    pdfPreviewUrl: "https://drive.google.com/file/d/1042QEU0nH1-V7AHOKWzktM5-Ip7pgGwV/preview",
+    pdfViewUrl: "https://drive.google.com/file/d/1042QEU0nH1-V7AHOKWzktM5-Ip7pgGwV/view",
+    pdfPath: "https://drive.google.com/file/d/1042QEU0nH1-V7AHOKWzktM5-Ip7pgGwV/preview",
+    poster: "poster.png",
+    total_questions: 91,
+    time_minutes: 150,
+    has_audio: true,
+    audio_part1: "audio/phutho26_part1.mp3",
+    audio_part2: "audio/phutho26_part2.mp3",
+    audio_part3: "audio/phutho26_part3.mp3",
+    storageKey: "hsg_26phutho_student_state_v1",
+    description: "Đề thi chính thức HSG Cấp Tỉnh Lớp 9 Phú Thọ ngày 03/02/2026 (150 phút, thang 20.0đ) gồm Audio Listening 3 phần & Transcript, Ngữ âm & Trọng âm, Word Form Asthma, Sửa lỗi sai, Đọc hiểu Classical Music / Future of Food / Dying Languages & Đoạn văn 150-200 từ."
+  },
+  {
     id: "25-thanhhoa",
     code: "25thanhhoa",
     title: "Kỳ thi Chọn Học sinh Giỏi Cấp Tỉnh Lớp 9 Thanh Hóa (Năm học 2025 - 2026)",
     short_title: "Thanh Hóa 25-26 (HSG 9)",
-    badge: "Mới nhất",
+    badge: "Chính thức",
     date: "2025 - 2026",
     dataFile: "data/25thanhhoa.json",
     pdfDriveId: "17C8u5FfQuwJRjRx8OEUe6a0I7yPbfdVc",
@@ -139,6 +161,7 @@ function detectInitialTestId() {
     const paramTest = urlParams.get("test");
     if (paramTest) {
       const clean = paramTest.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (clean.includes("26phutho") || clean.includes("phutho")) return "26-phutho";
       if (clean.includes("25thanhhoa") || clean.includes("thanhhoa")) return "25-thanhhoa";
       if (clean.includes("26bacninh") || clean.includes("bacninh")) return "26-bacninh";
       if (clean.includes("26nghean") || clean.includes("nghean")) return "26-nghean";
@@ -148,6 +171,7 @@ function detectInitialTestId() {
       return paramTest;
     }
     const hash = window.location.hash || "";
+    if (hash.includes("26phutho") || hash.includes("phutho")) return "26-phutho";
     if (hash.includes("25thanhhoa") || hash.includes("thanhhoa")) return "25-thanhhoa";
     if (hash.includes("26bacninh") || hash.includes("bacninh")) return "26-bacninh";
     if (hash.includes("26nghean") || hash.includes("nghean")) return "26-nghean";
@@ -158,7 +182,7 @@ function detectInitialTestId() {
     const saved = localStorage.getItem("hsg_selected_test_id");
     if (saved) return saved;
   } catch (e) {}
-  return "25-thanhhoa";
+  return "26-phutho";
 }
 
 // Application State
@@ -217,6 +241,15 @@ function getActiveTestMeta() {
 
 function getInitialTimerForTest(testMeta) {
   const meta = testMeta || getActiveTestMeta();
+  if (meta && (meta.id === "26-phutho" || meta.code === "26phutho")) {
+    return {
+      "LISTENING_PHONETICS": 25 * 60,
+      "LEXICO_GRAMMAR": 35 * 60,
+      "READING_COMPREHENSION": 50 * 60,
+      "WRITING_TRANSFORMATION": 40 * 60,
+      "ALL": 150 * 60
+    };
+  }
   if (meta && (meta.id === "25-thanhhoa" || meta.code === "25thanhhoa")) {
     return {
       "LISTENING_PHONETICS": 30 * 60,
