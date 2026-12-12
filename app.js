@@ -10,11 +10,33 @@ const LEGACY_STORAGE_KEY = "hsg_24hanoi_student_state_v1";
 
 const TESTS_MANIFEST_DEFAULT = [
   {
+    id: "25-thanhhoa",
+    code: "25thanhhoa",
+    title: "Kỳ thi Chọn Học sinh Giỏi Cấp Tỉnh Lớp 9 Thanh Hóa (Năm học 2025 - 2026)",
+    short_title: "Thanh Hóa 25-26 (HSG 9)",
+    badge: "Mới nhất",
+    date: "2025 - 2026",
+    dataFile: "data/25thanhhoa.json",
+    pdfDriveId: "17C8u5FfQuwJRjRx8OEUe6a0I7yPbfdVc",
+    pdfPreviewUrl: "https://drive.google.com/file/d/17C8u5FfQuwJRjRx8OEUe6a0I7yPbfdVc/preview",
+    pdfViewUrl: "https://drive.google.com/file/d/17C8u5FfQuwJRjRx8OEUe6a0I7yPbfdVc/view",
+    pdfPath: "https://drive.google.com/file/d/17C8u5FfQuwJRjRx8OEUe6a0I7yPbfdVc/preview",
+    poster: "poster.png",
+    total_questions: 91,
+    time_minutes: 150,
+    has_audio: true,
+    audio_part1: "audio/thanhhoa25_part1.mp3",
+    audio_part2: "audio/thanhhoa25_part2.mp3",
+    audio_part3: "audio/thanhhoa25_part3.mp3",
+    storageKey: "hsg_25thanhhoa_student_state_v1",
+    description: "Đề thi chính thức HSG Cấp Tỉnh Lớp 9 Thanh Hóa năm học 2025 - 2026 (150 phút, 100 điểm) gồm Audio Listening 3 phần & Transcript, Ngữ âm, Ngữ pháp & Sửa lỗi sai Homework, Đọc hiểu 'Mưa Đỏ' / Happiness / Leadership & Đoạn văn School Violence."
+  },
+  {
     id: "26-bacninh",
     code: "26bacninh",
     title: "Kỳ thi Chọn Học sinh Giỏi Cấp Tỉnh Lớp 9 Bắc Ninh (Năm học 2025 - 2026)",
     short_title: "Bắc Ninh 2026 (HSG 9)",
-    badge: "Mới nhất",
+    badge: "Chính thức",
     date: "2025 - 2026",
     dataFile: "data/26bacninh.json",
     pdfDriveId: "1Sy4hAVeBjN0_J3dzxU7MFfhFv95kUF6V",
@@ -117,6 +139,7 @@ function detectInitialTestId() {
     const paramTest = urlParams.get("test");
     if (paramTest) {
       const clean = paramTest.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (clean.includes("25thanhhoa") || clean.includes("thanhhoa")) return "25-thanhhoa";
       if (clean.includes("26bacninh") || clean.includes("bacninh")) return "26-bacninh";
       if (clean.includes("26nghean") || clean.includes("nghean")) return "26-nghean";
       if (clean.includes("b2") || clean.includes("placement") || clean.includes("loc")) return "b2-placement";
@@ -125,6 +148,7 @@ function detectInitialTestId() {
       return paramTest;
     }
     const hash = window.location.hash || "";
+    if (hash.includes("25thanhhoa") || hash.includes("thanhhoa")) return "25-thanhhoa";
     if (hash.includes("26bacninh") || hash.includes("bacninh")) return "26-bacninh";
     if (hash.includes("26nghean") || hash.includes("nghean")) return "26-nghean";
     if (hash.includes("b2") || hash.includes("placement") || hash.includes("loc")) return "b2-placement";
@@ -134,7 +158,7 @@ function detectInitialTestId() {
     const saved = localStorage.getItem("hsg_selected_test_id");
     if (saved) return saved;
   } catch (e) {}
-  return "26-bacninh";
+  return "25-thanhhoa";
 }
 
 // Application State
@@ -193,6 +217,15 @@ function getActiveTestMeta() {
 
 function getInitialTimerForTest(testMeta) {
   const meta = testMeta || getActiveTestMeta();
+  if (meta && (meta.id === "25-thanhhoa" || meta.code === "25thanhhoa")) {
+    return {
+      "LISTENING_PHONETICS": 30 * 60,
+      "LEXICO_GRAMMAR": 35 * 60,
+      "READING_COMPREHENSION": 50 * 60,
+      "WRITING_TRANSFORMATION": 35 * 60,
+      "ALL": 150 * 60
+    };
+  }
   if (meta && (meta.id === "26-bacninh" || meta.code === "26bacninh")) {
     return {
       "LISTENING_PHONETICS": 25 * 60,
