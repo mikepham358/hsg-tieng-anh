@@ -10,11 +10,35 @@ const LEGACY_STORAGE_KEY = "hsg_24hanoi_student_state_v1";
 
 const TESTS_MANIFEST_DEFAULT = [
   {
+    id: "26-phanboichau",
+    code: "26phanboichau",
+    category: "tuyen10",
+    category_label: "Tuyển 10",
+    title: "Kỳ thi Tuyển sinh vào Lớp 10 Trường THPT Chuyên Phan Bội Châu — Nghệ An (Năm học 2026 - 2027)",
+    short_title: "Chuyên Phan Bội Châu 2026 (Tuyển 10)",
+    badge: "Mới nhất",
+    date: "2026 - 2027",
+    dataFile: "data/26phanboichau.json",
+    pdfDriveId: "1jQwFQ765yhhO5Bql91pmiXYnhqnA5f0s",
+    pdfPreviewUrl: "https://drive.google.com/file/d/1jQwFQ765yhhO5Bql91pmiXYnhqnA5f0s/preview",
+    pdfViewUrl: "https://drive.google.com/file/d/1jQwFQ765yhhO5Bql91pmiXYnhqnA5f0s/view",
+    pdfPath: "https://drive.google.com/file/d/1jQwFQ765yhhO5Bql91pmiXYnhqnA5f0s/preview",
+    poster: "poster.png",
+    total_questions: 102,
+    time_minutes: 150,
+    has_audio: true,
+    audio_part1: "audio/pbc26_listening.mp3",
+    storageKey: "hsg_26phanboichau_student_state_v1",
+    description: "Đề thi chính thức Tuyển sinh vào Lớp 10 THPT Chuyên Phan Bội Châu — Sở GD&ĐT Nghệ An 2026–2027 (150 phút, 200đ) gồm Full CD Audio Listening A–H & MCQ, Sửa lỗi sai Line 1–18, Word Form E-Learning, Open Cloze C2, Đọc hiểu Adolescent Sleep + Digital Adolescent & Thư/Luận AI."
+  },
+  {
     id: "26-phutho",
     code: "26phutho",
+    category: "hsg9",
+    category_label: "HSG 9",
     title: "Kỳ thi Chọn Học sinh Giỏi Lớp 9 THCS Cấp Tỉnh Phú Thọ (Năm học 2025 - 2026)",
     short_title: "Phú Thọ 2026 (HSG 9)",
-    badge: "Mới nhất",
+    badge: "Chính thức",
     date: "2025 - 2026",
     dataFile: "data/26phutho.json",
     pdfDriveId: "1042QEU0nH1-V7AHOKWzktM5-Ip7pgGwV",
@@ -34,6 +58,8 @@ const TESTS_MANIFEST_DEFAULT = [
   {
     id: "25-thanhhoa",
     code: "25thanhhoa",
+    category: "hsg9",
+    category_label: "HSG 9",
     title: "Kỳ thi Chọn Học sinh Giỏi Cấp Tỉnh Lớp 9 Thanh Hóa (Năm học 2025 - 2026)",
     short_title: "Thanh Hóa 25-26 (HSG 9)",
     badge: "Chính thức",
@@ -56,6 +82,8 @@ const TESTS_MANIFEST_DEFAULT = [
   {
     id: "26-bacninh",
     code: "26bacninh",
+    category: "hsg9",
+    category_label: "HSG 9",
     title: "Kỳ thi Chọn Học sinh Giỏi Cấp Tỉnh Lớp 9 Bắc Ninh (Năm học 2025 - 2026)",
     short_title: "Bắc Ninh 2026 (HSG 9)",
     badge: "Chính thức",
@@ -78,6 +106,8 @@ const TESTS_MANIFEST_DEFAULT = [
   {
     id: "26-nghean",
     code: "26nghean",
+    category: "hsg9",
+    category_label: "HSG 9",
     title: "Kỳ thi Chọn Học sinh Giỏi Tỉnh Lớp 9 Nghệ An (Năm học 2025 - 2026 — Bảng A)",
     short_title: "Nghệ An 2026 (HSG 9)",
     badge: "Chính thức",
@@ -100,6 +130,8 @@ const TESTS_MANIFEST_DEFAULT = [
   {
     id: "b2-placement",
     code: "b2placement",
+    category: "hsg9",
+    category_label: "HSG 9",
     title: "Kỳ thi Lọc Đầu vào Trình độ B2 Chương trình Destination B2 Đề thi Chính thức — Mã đề 201",
     short_title: "Lọc B2 Đề 01",
     badge: "Chính thức",
@@ -118,6 +150,8 @@ const TESTS_MANIFEST_DEFAULT = [
   {
     id: "24-hanoi",
     code: "24hanoi",
+    category: "hsg9",
+    category_label: "HSG 9",
     title: "Kỳ thi Chọn Học sinh Giỏi Lớp 9 TP. Hà Nội (Năm học 2023 - 2024)",
     short_title: "Hà Nội 2024 (HSG 9)",
     badge: "Chính thức",
@@ -136,6 +170,8 @@ const TESTS_MANIFEST_DEFAULT = [
   {
     id: "23-hcm",
     code: "23hcm",
+    category: "hsg9",
+    category_label: "HSG 9",
     title: "Kỳ thi Chọn Học sinh Giỏi Lớp 9 TP. Hồ Chí Minh (Năm học 2022 - 2023)",
     short_title: "TP.HCM 2023 (HSG 9)",
     badge: "Chính thức",
@@ -161,6 +197,7 @@ function detectInitialTestId() {
     const paramTest = urlParams.get("test");
     if (paramTest) {
       const clean = paramTest.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (clean.includes("26phanboichau") || clean.includes("phanboichau") || clean.includes("pbc")) return "26-phanboichau";
       if (clean.includes("26phutho") || clean.includes("phutho")) return "26-phutho";
       if (clean.includes("25thanhhoa") || clean.includes("thanhhoa")) return "25-thanhhoa";
       if (clean.includes("26bacninh") || clean.includes("bacninh")) return "26-bacninh";
@@ -171,6 +208,7 @@ function detectInitialTestId() {
       return paramTest;
     }
     const hash = window.location.hash || "";
+    if (hash.includes("26phanboichau") || hash.includes("phanboichau") || hash.includes("pbc")) return "26-phanboichau";
     if (hash.includes("26phutho") || hash.includes("phutho")) return "26-phutho";
     if (hash.includes("25thanhhoa") || hash.includes("thanhhoa")) return "25-thanhhoa";
     if (hash.includes("26bacninh") || hash.includes("bacninh")) return "26-bacninh";
@@ -182,13 +220,14 @@ function detectInitialTestId() {
     const saved = localStorage.getItem("hsg_selected_test_id");
     if (saved) return saved;
   } catch (e) {}
-  return "26-phutho";
+  return "26-phanboichau";
 }
 
 // Application State
 const App = {
   testsManifest: (window.TESTS_MANIFEST && window.TESTS_MANIFEST.length) ? window.TESTS_MANIFEST : TESTS_MANIFEST_DEFAULT,
   activeTestId: detectInitialTestId(),
+  activeExamGroup: "all",
   activeTest: null,
   db: null,
   activeModuleCode: "LISTENING_PHONETICS",
@@ -241,6 +280,15 @@ function getActiveTestMeta() {
 
 function getInitialTimerForTest(testMeta) {
   const meta = testMeta || getActiveTestMeta();
+  if (meta && (meta.id === "26-phanboichau" || meta.code === "26phanboichau")) {
+    return {
+      "LISTENING_PHONETICS": 30 * 60,
+      "LEXICO_GRAMMAR": 25 * 60,
+      "READING_COMPREHENSION": 50 * 60,
+      "WRITING_TRANSFORMATION": 45 * 60,
+      "ALL": 150 * 60
+    };
+  }
   if (meta && (meta.id === "26-phutho" || meta.code === "26phutho")) {
     return {
       "LISTENING_PHONETICS": 25 * 60,
@@ -326,6 +374,7 @@ const DOM = {
   heroPosterImg: document.getElementById("hero-poster-img"),
   btnHeroDrivePdf: document.getElementById("btn-hero-drive-pdf"),
   examsGrid: document.getElementById("exams-grid"),
+  examGroupTabs: document.getElementById("exam-group-tabs"),
   modulesSectionSubtitle: document.getElementById("modules-section-subtitle"),
   homeModAudioBadge: document.getElementById("home-mod-audio-badge"),
   footerSourceLabel: document.getElementById("footer-source-label"),
@@ -1191,100 +1240,175 @@ function updateActiveTestUI() {
   }
 }
 
+function getExamCategory(test) {
+  if (!test) return "hsg9";
+  if (test.category === "tuyen10" || test.id === "26-phanboichau" || test.code === "26phanboichau") return "tuyen10";
+  return "hsg9";
+}
+
+function populateGroupedDropdown(selectEl, manifest, formatLabel) {
+  if (!selectEl) return;
+  selectEl.innerHTML = "";
+  const groups = [
+    { key: "hsg9", label: "🏆 HSG 9" },
+    { key: "tuyen10", label: "🎯 Tuyển 10" }
+  ];
+  groups.forEach(g => {
+    const items = manifest.filter(t => getExamCategory(t) === g.key);
+    if (!items.length) return;
+    const og = document.createElement("optgroup");
+    og.label = `${g.label} (${items.length} đề)`;
+    items.forEach(test => {
+      const opt = document.createElement("option");
+      opt.value = test.id;
+      opt.textContent = formatLabel(test);
+      if (test.id === App.activeTestId || test.code === App.activeTestId) {
+        opt.selected = true;
+      }
+      og.appendChild(opt);
+    });
+    selectEl.appendChild(og);
+  });
+}
+
+function buildExamCardElement(test) {
+  const isActive = (test.id === App.activeTestId || test.code === App.activeTestId);
+  const cat = getExamCategory(test);
+  const catLabel = test.category_label || (cat === "tuyen10" ? "Tuyển 10" : "HSG 9");
+
+  let answeredCount = 0;
+  const totalCount = test.total_questions || 98;
+  try {
+    const testKey = getStorageKeyForTest(test.id);
+    let raw = localStorage.getItem(testKey);
+    if (!raw && (test.id === "oct-2026" || test.code === "oct2026")) {
+      raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    }
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.attempts) {
+        Object.values(parsed.attempts).forEach(a => {
+          if (a && a.status && a.status !== "unanswered") answeredCount++;
+        });
+      }
+    }
+  } catch (e) {}
+
+  const pct = Math.round((answeredCount / totalCount) * 100);
+  const card = document.createElement("div");
+  card.className = `exam-card ${isActive ? "active" : ""}`;
+  card.dataset.testId = test.id;
+  card.dataset.category = cat;
+  card.innerHTML = `
+    <div class="exam-card-header">
+      <div class="exam-card-badges-left">
+        <span class="exam-group-pill ${cat === "tuyen10" ? "pill-tuyen10" : "pill-hsg9"}">${catLabel}</span>
+        <span class="exam-badge-tag">${test.badge || "Chính thức"}</span>
+      </div>
+      ${isActive ? '<span class="exam-active-indicator">● Đang luyện tập</span>' : ""}
+    </div>
+    <h3 class="exam-card-title">${test.title}</h3>
+    <p class="exam-card-desc">${test.description}</p>
+    <div class="exam-card-meta">
+      <span>📅 ${test.date || "2024"}</span>
+      <span>•</span>
+      <span>📝 ${test.total_questions || 105} Câu Hỏi (4 Modules)</span>
+      <span>•</span>
+      <span>⏱️ ${test.time_minutes || 120} Phút</span>
+    </div>
+    <div class="exam-progress-bar-wrap">
+      <div class="exam-progress-label">
+        <span>Tiến độ cá nhân:</span>
+        <strong>${answeredCount}/${totalCount} câu (${pct}%)</strong>
+      </div>
+      <div class="exam-progress-bar">
+        <div class="exam-progress-fill" style="width: ${pct}%"></div>
+      </div>
+    </div>
+    <button type="button" class="btn-select-exam">
+      ${isActive ? "✓ Đang Chọn Đề Này" : "Chọn Đề Này Để Luyện Tập ➔"}
+    </button>
+  `;
+  card.addEventListener("click", () => {
+    if (!isActive) switchTest(test.id);
+  });
+  return card;
+}
+
 function renderExamSelectors() {
   const manifest = App.testsManifest || [];
 
-  // 1. Populate Nav dropdown
-  if (DOM.selectActiveExam) {
-    DOM.selectActiveExam.innerHTML = "";
-    manifest.forEach(test => {
-      const opt = document.createElement("option");
-      opt.value = test.id;
-      opt.textContent = `${test.short_title} (${test.badge || "Chính thức"})`;
-      if (test.id === App.activeTestId || test.code === App.activeTestId) {
-        opt.selected = true;
-      }
-      DOM.selectActiveExam.appendChild(opt);
+  // 1 & 2. Populate Nav & Practice Header dropdowns grouped into HSG 9 & Tuyển 10
+  populateGroupedDropdown(DOM.selectActiveExam, manifest, t => `${t.short_title} (${t.badge || "Chính thức"})`);
+  populateGroupedDropdown(DOM.selectPracticeExam, manifest, t => `🗓️ ${t.short_title}`);
+
+  const hsg9Tests = manifest.filter(t => getExamCategory(t) === "hsg9");
+  const tuyen10Tests = manifest.filter(t => getExamCategory(t) === "tuyen10");
+
+  // Update tab counters & active states
+  const cntAll = document.getElementById("tab-count-all");
+  const cntHsg9 = document.getElementById("tab-count-hsg9");
+  const cntTuyen10 = document.getElementById("tab-count-tuyen10");
+  if (cntAll) cntAll.textContent = manifest.length;
+  if (cntHsg9) cntHsg9.textContent = hsg9Tests.length;
+  if (cntTuyen10) cntTuyen10.textContent = tuyen10Tests.length;
+
+  if (DOM.examGroupTabs) {
+    DOM.examGroupTabs.querySelectorAll(".exam-group-tab").forEach(btn => {
+      const isAct = btn.dataset.group === (App.activeExamGroup || "all");
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", isAct ? "true" : "false");
     });
   }
 
-  // 2. Populate Practice Header dropdown
-  if (DOM.selectPracticeExam) {
-    DOM.selectPracticeExam.innerHTML = "";
-    manifest.forEach(test => {
-      const opt = document.createElement("option");
-      opt.value = test.id;
-      opt.textContent = `🗓️ ${test.short_title}`;
-      if (test.id === App.activeTestId || test.code === App.activeTestId) {
-        opt.selected = true;
-      }
-      DOM.selectPracticeExam.appendChild(opt);
-    });
-  }
-
-  // 3. Render Exam Hub Cards in Home
+  // 3. Render Grouped Exam Hub Blocks in Home
   if (DOM.examsGrid) {
     DOM.examsGrid.innerHTML = "";
-    manifest.forEach(test => {
-      const isActive = (test.id === App.activeTestId || test.code === App.activeTestId);
+    const groupDefs = [
+      {
+        key: "hsg9",
+        badgeClass: "badge-hsg9",
+        blockClass: "group-hsg9",
+        pill: "🏆 HSG 9",
+        title: "Nhóm 1: Đề Thi Học Sinh Giỏi Lớp 9 (HSG 9)",
+        subtitle: "Các đề thi HSG Tiếng Anh Lớp 9 Cấp Tỉnh/Thành phố & Đề lọc B2",
+        items: hsg9Tests
+      },
+      {
+        key: "tuyen10",
+        badgeClass: "badge-tuyen10",
+        blockClass: "group-tuyen10",
+        pill: "🎯 Tuyển 10",
+        title: "Nhóm 2: Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên (Tuyển 10)",
+        subtitle: "Tuyển chọn đề thi chính thức vào THPT Chuyên các tỉnh/trường trọng điểm",
+        items: tuyen10Tests
+      }
+    ];
 
-      // Calculate progress from localStorage for this test
-      let answeredCount = 0;
-      let totalCount = test.total_questions || 98;
-      try {
-        const testKey = getStorageKeyForTest(test.id);
-        let raw = localStorage.getItem(testKey);
-        if (!raw && (test.id === "oct-2026" || test.code === "oct2026")) {
-          raw = localStorage.getItem(LEGACY_STORAGE_KEY);
-        }
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.attempts) {
-            Object.values(parsed.attempts).forEach(a => {
-              if (a && a.status && a.status !== "unanswered") answeredCount++;
-            });
-          }
-        }
-      } catch (e) {}
+    const filterGroup = App.activeExamGroup || "all";
+    groupDefs.forEach(g => {
+      if (filterGroup !== "all" && filterGroup !== g.key) return;
+      const block = document.createElement("div");
+      block.className = `exam-group-block ${g.blockClass}`;
+      block.dataset.group = g.key;
 
-      const pct = Math.round((answeredCount / totalCount) * 100);
-
-      const card = document.createElement("div");
-      card.className = `exam-card ${isActive ? "active" : ""}`;
-      card.dataset.testId = test.id;
-      card.innerHTML = `
-        <div class="exam-card-header">
-          <span class="exam-badge-tag">${test.badge || "Official Test"}</span>
-          ${isActive ? '<span class="exam-active-indicator">● Đang luyện tập</span>' : ""}
+      const header = document.createElement("div");
+      header.className = "exam-group-header";
+      header.innerHTML = `
+        <div class="exam-group-title-wrap">
+          <span class="exam-group-badge ${g.badgeClass}">${g.pill} • ${g.items.length} Đề</span>
+          <h3 class="exam-group-title">${g.title}</h3>
         </div>
-        <h3 class="exam-card-title">${test.title}</h3>
-        <p class="exam-card-desc">${test.description}</p>
-        <div class="exam-card-meta">
-          <span>📅 ${test.date || "2024"}</span>
-          <span>•</span>
-          <span>📝 ${test.total_questions || 105} Câu Hỏi (4 Modules)</span>
-          <span>•</span>
-          <span>⏱️ ${test.time_minutes || 120} Phút</span>
-        </div>
-        <div class="exam-progress-bar-wrap">
-          <div class="exam-progress-label">
-            <span>Tiến độ cá nhân:</span>
-            <strong>${answeredCount}/${totalCount} câu (${pct}%)</strong>
-          </div>
-          <div class="exam-progress-bar">
-            <div class="exam-progress-fill" style="width: ${pct}%"></div>
-          </div>
-        </div>
-        <button type="button" class="btn-select-exam">
-          ${isActive ? "✓ Đang Chọn Đề Này" : "Chọn Đề Này Để Luyện Tập ➔"}
-        </button>
+        <span class="exam-group-subtitle">${g.subtitle}</span>
       `;
+      block.appendChild(header);
 
-      card.addEventListener("click", () => {
-        if (!isActive) switchTest(test.id);
-      });
+      const grid = document.createElement("div");
+      grid.className = "exams-grid";
+      g.items.forEach(test => grid.appendChild(buildExamCardElement(test)));
+      block.appendChild(grid);
 
-      DOM.examsGrid.appendChild(card);
+      DOM.examsGrid.appendChild(block);
     });
   }
 }
@@ -5869,6 +5993,14 @@ function setupEventListeners() {
   if (DOM.selectPracticeExam) {
     DOM.selectPracticeExam.addEventListener("change", (e) => {
       switchTest(e.target.value);
+    });
+  }
+  if (DOM.examGroupTabs) {
+    DOM.examGroupTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".exam-group-tab");
+      if (!btn || !btn.dataset.group) return;
+      App.activeExamGroup = btn.dataset.group;
+      renderExamSelectors();
     });
   }
 

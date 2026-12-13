@@ -149,16 +149,28 @@
 
         </section>
 
-        <!-- Section: Available Real Tests Hub -->
+        <!-- Section: Available Real Tests Hub (2 Groups: HSG 9 & Tuyển 10) -->
         <section class="home-section exams-hub-section" id="exams-hub-section">
           <div class="section-header">
-            <span class="section-tag">KHO ĐỀ THI HỌC SINH GIỎI TIẾNG ANH</span>
-            <h2>Chọn Đề Thi HSG Để Luyện Tập</h2>
-            <p>Em có thể chuyển đổi linh hoạt giữa các đề thi thật dưới đây. Tiến độ bài làm và Sổ Lỗi Phản Tư của từng đề được lưu riêng biệt 100% trên thiết bị.</p>
+            <span class="section-tag">KHO ĐỀ THI CHÍNH THỨC — CHIA 2 NHÓM CHUYÊN BIỆT</span>
+            <h2>Kho Đề Thi HSG 9 &amp; Tuyển 10</h2>
+            <p>Hệ thống được phân chia thành 2 nhóm rõ ràng: <strong>HSG 9</strong> và <strong>Tuyển 10</strong>. Em có thể lọc nhanh hoặc chuyển đổi linh hoạt giữa các đề thi thật dưới đây; tiến độ và Sổ Lỗi từng đề được lưu riêng biệt 100% trên thiết bị.</p>
           </div>
 
-          <div class="exams-grid" id="exams-grid">
-            <!-- Dynamically populated from tests manifest -->
+          <div class="exam-group-tabs" id="exam-group-tabs" role="tablist" aria-label="Phân nhóm đề thi">
+            <button type="button" class="exam-group-tab active" data-group="all" role="tab" aria-selected="true">
+              📚 Tất cả bộ đề <span class="tab-count" id="tab-count-all">8</span>
+            </button>
+            <button type="button" class="exam-group-tab" data-group="hsg9" role="tab" aria-selected="false">
+              🏆 HSG 9 <span class="tab-count" id="tab-count-hsg9">7</span>
+            </button>
+            <button type="button" class="exam-group-tab" data-group="tuyen10" role="tab" aria-selected="false">
+              🎯 Tuyển 10 <span class="tab-count" id="tab-count-tuyen10">1</span>
+            </button>
+          </div>
+
+          <div class="exams-grouped-hub" id="exams-grid">
+            <!-- Dynamically populated into HSG 9 & Tuyển 10 groups from tests manifest -->
           </div>
         </section>
 
