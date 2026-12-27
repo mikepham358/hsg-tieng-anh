@@ -10,13 +10,38 @@ const LEGACY_STORAGE_KEY = "hsg_24hanoi_student_state_v1";
 
 const TESTS_MANIFEST_DEFAULT = [
   {
+    id: "26-cantho",
+    code: "26cantho",
+    category: "tuyen10",
+    category_label: "Tuyển 10",
+    title: "Kỳ thi Tuyển sinh Lớp 10 THPT Chuyên TP. Cần Thơ (Năm học 2026 - 2027)",
+    short_title: "Chuyên Cần Thơ 2026 (Tuyển 10)",
+    badge: "Mới nhất",
+    date: "2026 - 2027",
+    dataFile: "data/26cantho.json",
+    pdfDriveId: "1ob5AZTUZdagiLqNmZLcSU3EcHASGWVaY",
+    pdfPreviewUrl: "https://drive.google.com/file/d/1ob5AZTUZdagiLqNmZLcSU3EcHASGWVaY/preview",
+    pdfViewUrl: "https://drive.google.com/file/d/1ob5AZTUZdagiLqNmZLcSU3EcHASGWVaY/view",
+    pdfPath: "https://drive.google.com/file/d/1ob5AZTUZdagiLqNmZLcSU3EcHASGWVaY/preview",
+    pdfFolderUrl: "https://drive.google.com/drive/folders/1oDPzCujIF8IYqdXTF_1YKUU-QtjCMFMx",
+    poster: "poster.png",
+    total_questions: 91,
+    time_minutes: 150,
+    has_audio: true,
+    audio_part1: "audio/cantho26_part1.mp3",
+    audio_part2: "audio/cantho26_part2.mp3",
+    audio_part3: "audio/cantho26_part3.mp3",
+    storageKey: "hsg_26cantho_student_state_v1",
+    description: "Đề thi chính thức Tuyển sinh Lớp 10 THPT Chuyên TP. Cần Thơ năm học 2026–2027 (29/06/2026 — 150 phút, 100đ): Listening 3 phần kèm Audio MP3 & Transcript, Word Form The Microwave, IELTS Matching Headings (Gender Gap), Open Cloze A Mistake, KWT 3–7 từ & Bài luận Y tế."
+  },
+  {
     id: "26-haiphong",
     code: "26haiphong",
     category: "tuyen10",
     category_label: "Tuyển 10",
     title: "Kỳ thi Chọn HSG Thành phố Cấp THCS Hải Phòng — Luyện Tuyển 10 (Năm học 2025 - 2026 — Mã đề 806)",
     short_title: "Hải Phòng 25-26 (Tuyển 10)",
-    badge: "Mới nhất",
+    badge: "Chính thức",
     date: "2025 - 2026",
     dataFile: "data/26haiphong.json",
     pdfDriveId: "1bXYo-H8IP8tEzmjXIjnmvBQrReez8pD4",
@@ -221,6 +246,7 @@ function detectInitialTestId() {
     const paramTest = urlParams.get("test");
     if (paramTest) {
       const clean = paramTest.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (clean.includes("26cantho") || clean.includes("cantho")) return "26-cantho";
       if (clean.includes("26haiphong") || clean.includes("haiphong")) return "26-haiphong";
       if (clean.includes("26phanboichau") || clean.includes("phanboichau") || clean.includes("pbc")) return "26-phanboichau";
       if (clean.includes("26phutho") || clean.includes("phutho")) return "26-phutho";
@@ -233,6 +259,7 @@ function detectInitialTestId() {
       return paramTest;
     }
     const hash = window.location.hash || "";
+    if (hash.includes("26cantho") || hash.includes("cantho")) return "26-cantho";
     if (hash.includes("26haiphong") || hash.includes("haiphong")) return "26-haiphong";
     if (hash.includes("26phanboichau") || hash.includes("phanboichau") || hash.includes("pbc")) return "26-phanboichau";
     if (hash.includes("26phutho") || hash.includes("phutho")) return "26-phutho";
@@ -246,7 +273,7 @@ function detectInitialTestId() {
     const saved = localStorage.getItem("hsg_selected_test_id");
     if (saved) return saved;
   } catch (e) {}
-  return "26-haiphong";
+  return "26-cantho";
 }
 
 // Application State
@@ -306,6 +333,15 @@ function getActiveTestMeta() {
 
 function getInitialTimerForTest(testMeta) {
   const meta = testMeta || getActiveTestMeta();
+  if (meta && (meta.id === "26-cantho" || meta.code === "26cantho")) {
+    return {
+      "LISTENING_PHONETICS": 25 * 60,
+      "LEXICO_GRAMMAR": 35 * 60,
+      "READING_COMPREHENSION": 50 * 60,
+      "WRITING_TRANSFORMATION": 40 * 60,
+      "ALL": 150 * 60
+    };
+  }
   if (meta && (meta.id === "26-haiphong" || meta.code === "26haiphong")) {
     return {
       "LISTENING_PHONETICS": 20 * 60,
@@ -1277,7 +1313,7 @@ function updateActiveTestUI() {
 
 function getExamCategory(test) {
   if (!test) return "hsg9";
-  if (test.category === "tuyen10" || test.id === "26-haiphong" || test.code === "26haiphong" || test.id === "26-phanboichau" || test.code === "26phanboichau") return "tuyen10";
+  if (test.category === "tuyen10" || test.id === "26-cantho" || test.code === "26cantho" || test.id === "26-haiphong" || test.code === "26haiphong" || test.id === "26-phanboichau" || test.code === "26phanboichau") return "tuyen10";
   return "hsg9";
 }
 
