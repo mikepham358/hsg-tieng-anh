@@ -10,13 +10,37 @@ const LEGACY_STORAGE_KEY = "hsg_24hanoi_student_state_v1";
 
 const TESTS_MANIFEST_DEFAULT = [
   {
+    id: "26-haiphong",
+    code: "26haiphong",
+    category: "tuyen10",
+    category_label: "Tuyển 10",
+    title: "Kỳ thi Chọn HSG Thành phố Cấp THCS Hải Phòng — Luyện Tuyển 10 (Năm học 2025 - 2026 — Mã đề 806)",
+    short_title: "Hải Phòng 25-26 (Tuyển 10)",
+    badge: "Mới nhất",
+    date: "2025 - 2026",
+    dataFile: "data/26haiphong.json",
+    pdfDriveId: "1bXYo-H8IP8tEzmjXIjnmvBQrReez8pD4",
+    pdfPreviewUrl: "https://drive.google.com/file/d/1bXYo-H8IP8tEzmjXIjnmvBQrReez8pD4/preview",
+    pdfViewUrl: "https://drive.google.com/file/d/1bXYo-H8IP8tEzmjXIjnmvBQrReez8pD4/view",
+    pdfPath: "https://drive.google.com/file/d/1bXYo-H8IP8tEzmjXIjnmvBQrReez8pD4/preview",
+    poster: "poster.png",
+    total_questions: 80,
+    time_minutes: 90,
+    has_audio: true,
+    audio_part1: "audio/haiphong26_part1.mp3",
+    audio_part2: "audio/haiphong26_part2.mp3",
+    audio_part3: "audio/haiphong26_part3.mp3",
+    storageKey: "hsg_26haiphong_student_state_v1",
+    description: "Đề thi Hải Phòng năm học 2025–2026 (Mã đề 806, nhóm Tuyển 10 — 90 phút, 80 câu trắc nghiệm): Listening 3 phần kèm Audio MP3 & Transcript, Phonology, Lexico-Grammar C1/C2, Guided Cloze AI Art & Làng nghề Việt Nam, Đọc hiểu TikTok Challenges & Writing GDPT 2018."
+  },
+  {
     id: "26-phanboichau",
     code: "26phanboichau",
     category: "tuyen10",
     category_label: "Tuyển 10",
     title: "Kỳ thi Tuyển sinh vào Lớp 10 Trường THPT Chuyên Phan Bội Châu — Nghệ An (Năm học 2026 - 2027)",
     short_title: "Chuyên Phan Bội Châu 2026 (Tuyển 10)",
-    badge: "Mới nhất",
+    badge: "Chính thức",
     date: "2026 - 2027",
     dataFile: "data/26phanboichau.json",
     pdfDriveId: "1jQwFQ765yhhO5Bql91pmiXYnhqnA5f0s",
@@ -197,6 +221,7 @@ function detectInitialTestId() {
     const paramTest = urlParams.get("test");
     if (paramTest) {
       const clean = paramTest.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (clean.includes("26haiphong") || clean.includes("haiphong")) return "26-haiphong";
       if (clean.includes("26phanboichau") || clean.includes("phanboichau") || clean.includes("pbc")) return "26-phanboichau";
       if (clean.includes("26phutho") || clean.includes("phutho")) return "26-phutho";
       if (clean.includes("25thanhhoa") || clean.includes("thanhhoa")) return "25-thanhhoa";
@@ -208,6 +233,7 @@ function detectInitialTestId() {
       return paramTest;
     }
     const hash = window.location.hash || "";
+    if (hash.includes("26haiphong") || hash.includes("haiphong")) return "26-haiphong";
     if (hash.includes("26phanboichau") || hash.includes("phanboichau") || hash.includes("pbc")) return "26-phanboichau";
     if (hash.includes("26phutho") || hash.includes("phutho")) return "26-phutho";
     if (hash.includes("25thanhhoa") || hash.includes("thanhhoa")) return "25-thanhhoa";
@@ -220,7 +246,7 @@ function detectInitialTestId() {
     const saved = localStorage.getItem("hsg_selected_test_id");
     if (saved) return saved;
   } catch (e) {}
-  return "26-phanboichau";
+  return "26-haiphong";
 }
 
 // Application State
@@ -280,6 +306,15 @@ function getActiveTestMeta() {
 
 function getInitialTimerForTest(testMeta) {
   const meta = testMeta || getActiveTestMeta();
+  if (meta && (meta.id === "26-haiphong" || meta.code === "26haiphong")) {
+    return {
+      "LISTENING_PHONETICS": 20 * 60,
+      "LEXICO_GRAMMAR": 20 * 60,
+      "READING_COMPREHENSION": 30 * 60,
+      "WRITING_TRANSFORMATION": 20 * 60,
+      "ALL": 90 * 60
+    };
+  }
   if (meta && (meta.id === "26-phanboichau" || meta.code === "26phanboichau")) {
     return {
       "LISTENING_PHONETICS": 30 * 60,
@@ -1242,7 +1277,7 @@ function updateActiveTestUI() {
 
 function getExamCategory(test) {
   if (!test) return "hsg9";
-  if (test.category === "tuyen10" || test.id === "26-phanboichau" || test.code === "26phanboichau") return "tuyen10";
+  if (test.category === "tuyen10" || test.id === "26-haiphong" || test.code === "26haiphong" || test.id === "26-phanboichau" || test.code === "26phanboichau") return "tuyen10";
   return "hsg9";
 }
 
